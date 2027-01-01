@@ -1,0 +1,77 @@
+Đặt file mp3 vào thư mục này, đúng tên bên dưới.
+Muốn mỗi nhân vật chỉ 1 âm thanh chung thì đặt tên 1.mp3, 2.mp3, ... 15.mp3
+
+1. 🧑‍✈️ Captain
+   1-1.mp3  →  Welcome aboard!
+   1-2.mp3  →  Keep the bay clean!
+   1-3.mp3  →  Full speed ahead!
+
+2. 👩‍🎓 Student
+   2-1.mp3  →  Learning is fun!
+   2-2.mp3  →  Try another question!
+   2-3.mp3  →  Knowledge protects heritage.
+
+3. 👨‍🌾 Farmer
+   3-1.mp3  →  Nature feeds us.
+   3-2.mp3  →  Plant a tree today!
+   3-3.mp3  →  Slow and steady.
+
+4. 🧜 Mermaid
+   4-1.mp3  →  No plastic in my sea!
+   4-2.mp3  →  The fish say thank you.
+   4-3.mp3  →  Dive into merging!
+
+5. 👩‍🍳 Chef
+   5-1.mp3  →  Fresh ideas!
+   5-2.mp3  →  Reuse your bags.
+   5-3.mp3  →  Merge it like a recipe.
+
+6. 👨‍🚒 Rescuer
+   6-1.mp3  →  Safety first!
+   6-2.mp3  →  Help is here.
+   6-3.mp3  →  Never give up!
+
+7. 👩‍🔬 Scientist
+   7-1.mp3  →  The water looks clearer.
+   7-2.mp3  →  Data says: merge more!
+   7-3.mp3  →  Protect the corals.
+
+8. 👨‍🎨 Artist
+   8-1.mp3  →  What a view!
+   8-2.mp3  →  Heritage is art.
+   8-3.mp3  →  Paint the bay blue.
+
+9. 👮 Ranger
+   9-1.mp3  →  Do not touch the stalactites.
+   9-2.mp3  →  Use the bins, please.
+   9-3.mp3  →  Good job, keeper!
+
+10. 👷 Builder
+   10-1.mp3  →  Upgrade that source!
+   10-2.mp3  →  Build it level by level.
+   10-3.mp3  →  Nice work!
+
+11. 🤿 Diver
+   11-1.mp3  →  The reef is beautiful.
+   11-2.mp3  →  Leave only bubbles.
+   11-3.mp3  →  Deep breath, keep going!
+
+12. 🎣 Fisher
+   12-1.mp3  →  Take only what you need.
+   12-2.mp3  →  Calm water today.
+   12-3.mp3  →  My village loves this bay.
+
+13. 🐢 Turtle
+   13-1.mp3  →  Slow but sure.
+   13-2.mp3  →  No straws, please!
+   13-3.mp3  →  I live here too.
+
+14. 🐬 Dolphin
+   14-1.mp3  →  Splash!
+   14-2.mp3  →  You are doing great!
+   14-3.mp3  →  Race you to level 4!
+
+15. 🐉 Dragon
+   15-1.mp3  →  Ha Long means descending dragon.
+   15-2.mp3  →  I guard these islands.
+   15-3.mp3  →  Be brave, keeper!
