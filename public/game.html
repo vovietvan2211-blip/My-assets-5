@@ -1227,8 +1227,8 @@ const showHero=n=>{pick=CHARACTERS[n]?n:0;const c=who(),mine=pick;$id('hero').in
   try{localStorage.setItem('halong_char',pick);}catch{}};
 $id('hero').insertAdjacentHTML('beforebegin','<div id="bubble" hidden></div>');
 $id('hero').onclick=speak;
-CHARACTERS.forEach((c,n)=>{const b=document.createElement('button');b.className='text-xl bg-white rounded-lg py-1';b.textContent=c.icon;b.title=c.name;b.onclick=()=>{showHero(n);speak();};$id('picks').appendChild(b);});
-$id('picks').className='grid grid-cols-5 gap-1';
+CHARACTERS.forEach((c,n)=>{const b=document.createElement('button');b.className='text-xl bg-white rounded-lg py-1';b.textContent=c.icon;b.title=c.name;b.onclick=()=>{showHero(n);speak();};$id('picks').appendChild(b);found(`icon-${n+1}`,s=>b.innerHTML=`<img src="${s}" alt="${c.name}" class="w-8 h-8 object-cover mx-auto rounded">`);});
+$id('picks').className='grid grid-cols-3 gap-1';
 showHero(pick);
 art('bg-left.jpg',f=>side.style.backgroundImage=`url(img/${f})`);
 art('corner.png',f=>$id('corner').innerHTML=tag(f,''));
@@ -1359,5 +1359,6 @@ setInterval(()=>{if(isGameActive&&parts&&getEmptyIndices().length)drawGens();},5
 </script>
 <style>#hero{cursor:pointer;min-height:0!important}#hero img{max-height:42vh!important}
 #bubble{background:#fff;border-radius:16px;padding:8px 10px;font-size:14px;font-weight:700;text-align:center;color:#134e4a}</style>
+<style>#hero{position:relative;flex:1!important}#hero img{position:absolute;inset:0;width:100%;height:100%;max-height:none!important;max-width:none!important;object-fit:contain}</style>
 </body>
 </html>

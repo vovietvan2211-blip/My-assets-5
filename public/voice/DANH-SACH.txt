@@ -1,5 +1,5 @@
 Đặt file mp3 vào thư mục này, đúng tên bên dưới.
-Muốn mỗi nhân vật chỉ 1 âm thanh chung thì đặt tên 1.mp3, 2.mp3, ... 15.mp3
+Muốn mỗi nhân vật chỉ 1 âm thanh chung thì đặt tên 1.mp3, 2.mp3, ... 6.mp3
 
 1. 🧑‍✈️ Captain
    1-1.mp3  →  Welcome aboard!
@@ -31,47 +31,3 @@ Muốn mỗi nhân vật chỉ 1 âm thanh chung thì đặt tên 1.mp3, 2.mp3, 
    6-2.mp3  →  Help is here.
    6-3.mp3  →  Never give up!
 
-7. 👩‍🔬 Scientist
-   7-1.mp3  →  The water looks clearer.
-   7-2.mp3  →  Data says: merge more!
-   7-3.mp3  →  Protect the corals.
-
-8. 👨‍🎨 Artist
-   8-1.mp3  →  What a view!
-   8-2.mp3  →  Heritage is art.
-   8-3.mp3  →  Paint the bay blue.
-
-9. 👮 Ranger
-   9-1.mp3  →  Do not touch the stalactites.
-   9-2.mp3  →  Use the bins, please.
-   9-3.mp3  →  Good job, keeper!
-
-10. 👷 Builder
-   10-1.mp3  →  Upgrade that source!
-   10-2.mp3  →  Build it level by level.
-   10-3.mp3  →  Nice work!
-
-11. 🤿 Diver
-   11-1.mp3  →  The reef is beautiful.
-   11-2.mp3  →  Leave only bubbles.
-   11-3.mp3  →  Deep breath, keep going!
-
-12. 🎣 Fisher
-   12-1.mp3  →  Take only what you need.
-   12-2.mp3  →  Calm water today.
-   12-3.mp3  →  My village loves this bay.
-
-13. 🐢 Turtle
-   13-1.mp3  →  Slow but sure.
-   13-2.mp3  →  No straws, please!
-   13-3.mp3  →  I live here too.
-
-14. 🐬 Dolphin
-   14-1.mp3  →  Splash!
-   14-2.mp3  →  You are doing great!
-   14-3.mp3  →  Race you to level 4!
-
-15. 🐉 Dragon
-   15-1.mp3  →  Ha Long means descending dragon.
-   15-2.mp3  →  I guard these islands.
-   15-3.mp3  →  Be brave, keeper!
