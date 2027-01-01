@@ -1,3 +1,6 @@
+CHỦ PHÒNG: mở <link web>/host.html. NGƯỜI CHƠI: quét QR trên trang đó.
+NHẠC NỀN: bỏ file vào public/music/bgm.mp3
+
 CHẠY TRÊN MÁY: cài Node.js 18 trở lên, mở terminal ở thư mục này, gõ: npm start
 rồi mở http://localhost:3000
 ĐƯA LÊN MẠNG (ví dụ Render, giống Nova City): Build: npm install, Start: npm start

@@ -1,6 +1,6 @@
 const http=require('http'),fs=require('fs'),path=require('path'),crypto=require('crypto');
 const PUB=path.join(__dirname,'public'),rooms=new Map();
-const TYPES={'.html':'text/html; charset=utf-8','.js':'text/javascript','.png':'image/png','.jpg':'image/jpeg'};
+const TYPES={'.html':'text/html; charset=utf-8','.js':'text/javascript','.png':'image/png','.jpg':'image/jpeg','.mp3':'audio/mpeg'};
 const send=(res,s,d)=>{res.writeHead(s,{'Content-Type':'application/json'});res.end(JSON.stringify(d));};
 const top=r=>[...r.players.values()].sort((a,b)=>b.merges-a.merges||b.score-a.score);
 setInterval(()=>{for(const[c,r]of rooms)if(Date.now()-r.at>3*3600e3)rooms.delete(c);},60000).unref();
@@ -18,11 +18,14 @@ http.createServer((req,res)=>{
       const p=JSON.parse(b),r=rooms.get(p.code),id=String(p.id).slice(0,40);
       if(!r)return send(res,404,{});
       if(!r.players.has(id)&&r.players.size>=200)return send(res,429,{});
-      r.players.set(id,{name:String(p.name).slice(0,20),merges:+p.merges||0,score:+p.score||0});
+      r.at=Date.now();r.players.set(id,{name:String(p.name).slice(0,20),merges:+p.merges||0,score:+p.score||0});
       send(res,200,{list:top(r)});
     }catch{send(res,400,{});}});
   }
   const f=path.join(PUB,u.pathname==='/'?'index.html':u.pathname);
   if(!f.startsWith(PUB+path.sep))return send(res,403,{});
-  fs.readFile(f,(e,d)=>{if(e)return send(res,404,{});res.writeHead(200,{'Content-Type':TYPES[path.extname(f)]||'application/octet-stream'});res.end(d);});
+  fs.readFile(f,(e,d)=>{if(e)return send(res,404,{});const h={'Content-Type':TYPES[path.extname(f)]||'application/octet-stream','Accept-Ranges':'bytes'};
+    const m=/^bytes=(\d+)-(\d*)$/.exec(req.headers.range||'');
+    if(m&&+m[1]<d.length){const a=+m[1],z=Math.max(a,Math.min(m[2]?+m[2]:d.length-1,d.length-1));h['Content-Range']=`bytes ${a}-${z}/${d.length}`;res.writeHead(206,h);return res.end(d.subarray(a,z+1));}
+    res.writeHead(200,h);res.end(d);});
 }).listen(process.env.PORT||3000,()=>console.log('http://localhost:'+(process.env.PORT||3000)));
