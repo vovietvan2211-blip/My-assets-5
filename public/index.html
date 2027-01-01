@@ -1144,7 +1144,7 @@ $id('go-btn').onclick=()=>{streak=0;orders=[];go();clearInterval(pushTimer);push
 const howStart=startGame;
 startGame=async()=>{
   room='';
-  if(online){const c=$id('room-in').value.trim().toUpperCase();try{await api('api/room?code='+encodeURIComponent(c));room=c;}catch{$id('room-msg').textContent='Hãy tạo phòng hoặc nhập đúng mã phòng.';return;}}
+  if(online){const c=$id('room-in').value.trim().toUpperCase();try{await api('api/room?code='+encodeURIComponent(c));room=c;}catch{$id('room-msg').textContent='Hãy quét QR của chủ phòng hoặc nhập đúng mã phòng.';return;}}
   howStart();
 };
 const prevEnd=endGame;
@@ -1216,5 +1216,7 @@ art('bg-left.jpg',f=>side.style.backgroundImage=`url(img/${f})`);
 art('corner.png',f=>$id('corner').innerHTML=tag(f,''));
 drawGens();
 </script>
+<script src="music.js"></script>
+<script>$id('make-room').remove();$id('room-in').addEventListener('input',()=>$id('room-msg').textContent='');</script>
 </body>
 </html>
