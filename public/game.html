@@ -115,7 +115,7 @@
                     <input type="text" id="player-name-input" maxlength="20" placeholder="Nickname"
                         class="w-full px-4 py-3 rounded-xl border-2 border-teal-200 focus:border-teal-500 focus:outline-none text-base font-semibold bg-white shadow-inner">
                     <button id="start-btn" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-teal-600 to-emerald-500 hover:from-teal-700 hover:to-emerald-600 text-white font-extrabold text-lg shadow-lg transform active:scale-95 transition">
-                        🚀 Start (10 minutes)
+                        🚀 Join game
                     </button>
                 </div>
 
@@ -234,7 +234,7 @@
             <div class="lg:col-span-7 flex flex-col items-center">
                 <div class="bg-white/90 backdrop-blur-md rounded-3xl p-4 sm:p-5 shadow-2xl border-2 border-white w-full max-w-[460px]">
                     <div class="flex items-center justify-between mb-3">
-                        <span class="text-sm font-extrabold text-teal-900">🧩 Merge Board (4x4)</span>
+                        <span class="text-sm font-extrabold text-teal-900">🧩 Merge Board (6x4)</span>
                         <span id="empty-cells-label" class="text-xs font-bold px-2.5 py-1 rounded-full bg-teal-100 text-teal-800">Empty: 16</span>
                     </div>
 
@@ -277,7 +277,7 @@
     <div id="end-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/70 backdrop-blur-md">
         <div class="bg-white rounded-3xl shadow-2xl max-w-2xl w-full p-6 sm:p-8 text-center border-4 border-amber-300 pop-in">
             <div class="text-5xl mb-2">🎉</div>
-            <h2 class="text-3xl font-extrabold text-teal-900 mb-1">Time’s up! (10:00)</h2>
+            <h2 class="text-3xl font-extrabold text-teal-900 mb-1">Time’s up!</h2>
             <p class="text-slate-600 text-sm mb-4">Thank you <strong id="end-player-name" class="text-teal-700">--</strong> for helping protect Ha Long Bay!</p>
             
             <div class="bg-gradient-to-r from-teal-50 to-emerald-50 rounded-2xl p-4 mb-5 border border-teal-200 inline-block min-w-[220px]">
@@ -973,7 +973,7 @@
    <li>Giao đồ cho khách để lấy pts và học cách bảo vệ vịnh.</li>
    <li>Xếp hạng theo số merges, bằng nhau thì xét pts.</li>
   </ol>
-  <button id="go-btn" class="mt-5 w-full py-3 rounded-xl bg-teal-700 text-white font-extrabold">Play for 10 minutes</button>
+  <button id="go-btn" class="mt-5 w-full py-3 rounded-xl bg-teal-700 text-white font-extrabold">Join</button>
  </div>
 </div>
 <script>
@@ -1067,7 +1067,8 @@ endGame=()=>{baseEnd();$id('end-final-score').textContent=`${merges} merges, ${s
 <script src="qr.js"></script>
 <script>
 let online=false,room='',streak=0,pushTimer=null;
-const pid=Math.random().toString(36).slice(2);
+let roundNo=0;let pid='';try{pid=localStorage.getItem('pid')||'';}catch{}
+if(!pid){pid=Math.random().toString(36).slice(2);try{localStorage.setItem('pid',pid);}catch{}}
 const rnd=a=>a[Math.floor(Math.random()*a.length)];
 const nick=()=>rnd(['Happy','Brave','Sunny'])+' '+rnd(['Otter','Dolphin','Turtle','Seagull','Coral','Starfish','Squid','Crab'])+' '+rnd(['Blue','Swift','Playful','Lucky','Busy'])+' '+Math.floor(Math.random()*90+10);
 
@@ -1088,8 +1089,8 @@ const showInvite=c=>{
 const api=async(u,o)=>{const r=await fetch(u,o);if(!r.ok)throw 0;return r.json();};
 $id('make-room').onclick=async()=>{try{const d=await api('api/room',{method:'POST'});$id('room-in').value=d.code;showInvite(d.code);$id('room-msg').textContent='';}catch{$id('room-msg').textContent='Chưa tạo được phòng, thử lại nhé.';}};
 (async()=>{
-  try{await fetch('api/room?code=-').then(r=>{if(!(r.headers.get('content-type')||'').includes('json'))throw 0;});online=true;$id('room-box').classList.remove('hidden');$id('room-in').value='HLBAY';
-    const c=new URLSearchParams(location.search).get('room');if(c){$id('room-in').value=c.slice(0,5);}}
+  try{await fetch('api/room?code=-').then(r=>{if(!(r.headers.get('content-type')||'').includes('json'))throw 0;});online=true;$id('room-box').classList.remove('hidden');
+    const c=new URLSearchParams(location.search).get('room');if(c){$id('room-in').value=c.slice(0,5).toUpperCase();$id('room-in').readOnly=true;}}
   catch{$id('room-msg').textContent='Bản xem thử: chơi một mình. Tạo phòng cần chạy server.';}
 })();
 
@@ -1134,7 +1135,7 @@ window.submitQuizAnswer=i=>{
 };
 
 const push=async()=>{if(!room)return;try{
-  const d=await api('api/score',{method:'POST',body:JSON.stringify({code:room,id:pid,name:playerName,merges,score})});
+  const d=await api('api/score',{method:'POST',body:JSON.stringify({code:room,id:pid,round:roundNo,name:playerName,merges,score})});
   const html=d.list.slice(0,10).map((p,i)=>`<div class="flex justify-between text-xs font-bold py-1"><span>${i+1}. ${escapeHtml(p.name)}</span><span>${p.merges} merges, ${p.score} pts</span></div>`).join('');
   $id('live').innerHTML=`<b class="text-sm">Room ${escapeHtml(room)}</b>`+html;$id('end-leaderboard').innerHTML=html;
 }catch{}};
@@ -1235,6 +1236,61 @@ drawGens();
 [['bg-game.jpg','#game-screen'],['bg-top.jpg','#game-screen>header'],['bg-tasks.jpg','#mid>div'],['bg-board.jpg','#boardbox'],['bg-start.jpg','#start-screen'],['bg-quiz.jpg','#quiz-modal>div'],['btn-quiz.png','#open-quiz-btn'],['cell.png','#merge-grid']].forEach(([file,sel])=>art(file,()=>{
   document.head.insertAdjacentHTML('beforeend',`<style>${sel}{background:url(img/${file}) center/cover!important}${file==='bg-game.jpg'?'#scenery-layer{display:none}':''}</style>`);
 }));
+</script>
+<style>
+#merge-grid{grid-template-columns:repeat(6,minmax(0,1fr))!important;grid-template-rows:repeat(4,minmax(0,1fr));width:100%!important;height:calc(100vh - 300px)}
+#merge-grid>*{aspect-ratio:auto!important;width:auto!important;height:auto!important;min-height:0}
+#play-again-btn{display:none}</style>
+<div id="lobby" class="hidden fixed inset-0 z-[55] bg-teal-900/90 flex items-center justify-center p-6 text-center"><div class="bg-white rounded-3xl p-8 max-w-md"><div class="text-5xl">⛵</div><p id="lobby-msg" class="mt-3 text-xl font-extrabold text-teal-900"></p></div></div>
+<script>
+let endAt=0,joined=false,begun=false;
+const SAVE='halong_state';
+const load=()=>{try{return JSON.parse(localStorage.getItem(SAVE))||{};}catch{return {};}};
+const save=()=>{if(!begun)return;try{localStorage.setItem(SAVE,JSON.stringify({code:room,round:roundNo,name:playerName,board,orders,score,merges,genLv,charges,parts,combo}));}catch{}};
+const remember=name=>{try{localStorage.setItem(SAVE,JSON.stringify({...load(),code:room,name}));}catch{}};
+const play=$id('go-btn').onclick;
+const say=m=>{$id('lobby-msg').textContent=m;$id('lobby').classList.toggle('hidden',!m);};
+function tick(){
+  if(!isGameActive)return;
+  timeLeft=Math.max(0,Math.ceil((endAt-Date.now())/1000));
+  $id('hud-timer').textContent=formatTime(timeLeft);
+  if(timeLeft<=0){endGame();save();}
+}
+function begin(d){
+  begun=true;say('');endAt=Date.now()+d.left;
+  const s=load();
+  play();clearInterval(timerInterval);
+  while(board.length<24)board.push(null);
+  if(s.code===room&&s.round===d.round&&s.board){
+    ({board,orders,score,merges,genLv,charges,parts,combo}=s);
+    $id('hud-score').textContent=score;$id('merge-count').textContent=merges;updateBayVisuals();
+  }
+  renderBoard();renderOrders();drawGens();
+  timerInterval=setInterval(tick,250);tick();
+}
+async function poll(){
+  try{
+    const d=await api('api/room?code='+encodeURIComponent(room));
+    if(roundNo&&d.round!==roundNo){begun=false;location.reload();return;}
+    roundNo=d.round;
+    if(begun){endAt=Date.now()+d.left;tick();}
+    else if(!d.started){say('You are in, '+playerName+'! Waiting for the host to start…');push();}
+    else if(d.left>0||load().round===d.round&&load().board)begin(d);
+    else say('This round has ended. Wait for the next one.');
+  }catch{if(!begun)say('Room not found or no connection. Scan the host’s QR again.');}
+  setTimeout(poll,1500);
+}
+function join(){
+  if(joined)return;joined=true;
+  playerName=$id('player-name-input').value.trim()||nick();remember(playerName);
+  $id('howto').classList.add('hidden');poll();
+}
+$id('go-btn').onclick=join;
+$id('play-again-btn').insertAdjacentHTML('afterend','<p class="text-sm font-bold text-teal-800 mt-2">Wait for the host to open a new round.</p>');
+setInterval(save,1000);addEventListener('pagehide',save);
+document.addEventListener('visibilitychange',()=>document.hidden?save():tick());
+(()=>{const s=load(),q=(new URLSearchParams(location.search).get('room')||'').toUpperCase();
+  if(s.name&&q&&s.code===q){room=q;online=true;$id('player-name-input').value=s.name;join();}})();
 </script>
 </body>
 </html>
