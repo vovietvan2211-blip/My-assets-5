@@ -1064,6 +1064,7 @@ endGame=()=>{baseEnd();$id('end-final-score').textContent=`${merges} merges, ${s
 <style>#start-screen{overflow-y:auto;align-items:flex-start}#start-screen>div{margin:auto}
 .side{position:fixed;bottom:0;max-height:55vh;max-width:18vw;z-index:1;pointer-events:none}
 #art-bg{position:fixed;inset:0;background-size:cover;background-position:center;pointer-events:none;z-index:0}</style>
+<script src="characters.js"></script>
 <script src="qr.js"></script>
 <script>
 let online=false,room='',streak=0,pushTimer=null;
@@ -1216,12 +1217,19 @@ window.submitQuizAnswer=i=>{
 const oldGo=$id('go-btn').onclick;
 $id('go-btn').onclick=()=>{genLv=[1,1,1,1];charges=12;parts=0;combo=0;oldGo();board=board.map(c=>c&&c.branch==='box'?null:c);renderBoard();renderOrders();drawGens();};
 $id('howto').querySelector('ol').innerHTML=['Tap 1 of 4 sources for an item (1 move).','Drag (or tap) 2 matching items to merge them.','Complete 3 tourist tasks for points.','Answer correctly to get moves and gifts.','Drag a 🔧 tile onto a source to upgrade it (max Lv4).','Ranked by number of merges.'].map(x=>`<li>${x}</li>`).join('');
-const found=(base,set)=>{const ex=['gif','webp','png'];const go=k=>{if(k>2)return;const i=new Image();i.onload=()=>set(i.src);i.onerror=()=>go(k+1);i.src=`img/${base}.${ex[k]}`;};go(0);};
-['🧑‍✈️','👩‍🎓','👨‍🌾','🧜'].forEach((face,n)=>{
-  const b=document.createElement('button');b.className='text-2xl bg-white rounded-lg px-2';b.textContent=face;let src='';
-  const show=()=>$id('hero').innerHTML=src?`<img src="${src}" alt="Character">`:face;
-  b.onclick=show;$id('picks').appendChild(b);found(`char-${n+1}`,s=>{src=s;if(!n)show();});
-});
+const found=(base,set)=>{const ex=['gif','webp','png','jpg'];const go=k=>{if(k>3)return;const i=new Image();i.onload=()=>set(i.src);i.onerror=()=>go(k+1);i.src=`img/${base}.${ex[k]}`;};go(0);};
+let pick=0,bubbleTimer=0;
+try{pick=+localStorage.getItem('halong_char')||0;}catch{}
+const who=()=>CHARACTERS[pick]||CHARACTERS[0];
+const speak=()=>{const b=$id('bubble');b.textContent=rnd(who().lines);b.hidden=false;clearTimeout(bubbleTimer);bubbleTimer=setTimeout(()=>b.hidden=true,3500);};
+const showHero=n=>{pick=CHARACTERS[n]?n:0;const c=who(),mine=pick;$id('hero').innerHTML=c.icon;
+  found(`char-${pick+1}`,s=>{if(mine===pick)$id('hero').innerHTML=`<img src="${s}" alt="${c.name}">`;});
+  try{localStorage.setItem('halong_char',pick);}catch{}};
+$id('hero').insertAdjacentHTML('beforebegin','<div id="bubble" hidden></div>');
+$id('hero').onclick=speak;
+CHARACTERS.forEach((c,n)=>{const b=document.createElement('button');b.className='text-xl bg-white rounded-lg py-1';b.textContent=c.icon;b.title=c.name;b.onclick=()=>{showHero(n);speak();};$id('picks').appendChild(b);});
+$id('picks').className='grid grid-cols-5 gap-1';
+showHero(pick);
 art('bg-left.jpg',f=>side.style.backgroundImage=`url(img/${f})`);
 art('corner.png',f=>$id('corner').innerHTML=tag(f,''));
 drawGens();
@@ -1242,8 +1250,8 @@ drawGens();
 #boardbox .grid.mt-3{margin-top:6px!important}#trash{padding:6px!important}
 </style>
 <script>
-[['bg-game.jpg','#game-screen'],['bg-top.jpg','#game-screen>header'],['bg-tasks.jpg','#mid>div'],['bg-board.jpg','#boardbox'],['bg-start.jpg','#start-screen'],['bg-quiz.jpg','#quiz-modal>div'],['btn-quiz.png','#open-quiz-btn'],['cell.png','#merge-grid']].forEach(([file,sel])=>art(file,()=>{
-  document.head.insertAdjacentHTML('beforeend',`<style>${sel}{background:url(img/${file}) center/cover!important}${file==='bg-game.jpg'?'#scenery-layer{display:none}':''}</style>`);
+[['bg-game','#game-screen'],['bg-top','#game-screen>header'],['bg-tasks','#mid>div'],['bg-board','#boardbox'],['bg-start','#start-screen'],['bg-lobby','#lobby'],['bg-howto','#howto'],['bg-end','#end-modal'],['bg-quiz','#quiz-modal>div'],['btn-quiz','#open-quiz-btn'],['cell','#merge-grid']].forEach(([base,sel])=>found(base,src=>{
+  document.head.insertAdjacentHTML('beforeend',`<style>${sel}{background:url(${src}) center/cover!important}${base==='bg-game'?'#scenery-layer{display:none}':''}</style>`);
 }));
 </script>
 <style>
@@ -1252,7 +1260,7 @@ drawGens();
 #play-again-btn{display:none}</style>
 <div id="lobby" class="hidden fixed inset-0 z-[55] bg-teal-900/90 flex items-center justify-center p-6 text-center"><div class="bg-white rounded-3xl p-8 max-w-md"><div class="text-5xl">⛵</div><p id="lobby-msg" class="mt-3 text-xl font-extrabold text-teal-900"></p></div></div>
 <script>
-let endAt=0,joined=false,begun=false;
+let endAt=0,joined=false,begun=false,paused=false;
 const SAVE='halong_state';
 const load=()=>{try{return JSON.parse(localStorage.getItem(SAVE))||{};}catch{return {};}};
 const save=()=>{if(!begun)return;try{localStorage.setItem(SAVE,JSON.stringify({code:room,round:roundNo,name:playerName,board,orders,score,merges,genLv,charges,parts,combo}));}catch{}};
@@ -1261,9 +1269,9 @@ const play=$id('go-btn').onclick;
 const say=m=>{$id('lobby-msg').textContent=m;$id('lobby').classList.toggle('hidden',!m);};
 function tick(){
   if(!isGameActive)return;
-  timeLeft=Math.max(0,Math.ceil((endAt-Date.now())/1000));
+  if(!paused)timeLeft=Math.max(0,Math.ceil((endAt-Date.now())/1000));
   $id('hud-timer').textContent=formatTime(timeLeft);
-  if(timeLeft<=0){endGame();save();}
+  if(!paused&&timeLeft<=0){endGame();save();}
 }
 function begin(d){
   begun=true;say('');endAt=Date.now()+d.left;
@@ -1282,7 +1290,8 @@ async function poll(){
     const d=await api('api/room?code='+encodeURIComponent(room));
     if(roundNo&&d.round!==roundNo){begun=false;location.reload();return;}
     roundNo=d.round;
-    if(begun){endAt=Date.now()+d.left;tick();}
+    paused=d.paused;
+    if(begun){endAt=Date.now()+d.left;if(paused)timeLeft=Math.ceil(d.left/1000);say(paused&&isGameActive?'⏸ Paused by the host':'');tick();}
     else if(!d.started){say('You are in, '+playerName+'! Waiting for the host to start…');push();}
     else if(d.left>0||load().round===d.round&&load().board)begin(d);
     else say('This round has ended. Wait for the next one.');
@@ -1347,5 +1356,7 @@ addEventListener('pointercancel',e=>drop(e,true));
 addEventListener('click',e=>{if(eatClick){eatClick=false;e.stopPropagation();e.preventDefault();}},true);
 setInterval(()=>{if(isGameActive&&parts&&getEmptyIndices().length)drawGens();},500);
 </script>
+<style>#hero{cursor:pointer;min-height:0!important}#hero img{max-height:42vh!important}
+#bubble{background:#fff;border-radius:16px;padding:8px 10px;font-size:14px;font-weight:700;text-align:center;color:#134e4a}</style>
 </body>
 </html>

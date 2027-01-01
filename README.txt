@@ -20,3 +20,7 @@ THAY NỀN (bỏ vào public/img, thiếu file thì giữ nền cũ)
 bg-start.jpg màn đầu, bg-game.jpg cả màn chơi, bg-top.jpg thanh trên, bg-left.jpg cột nhân vật,
 bg-tasks.jpg cột nhiệm vụ, bg-board.jpg khung bảng ghép, cell.png nền lưới ghép,
 bg-quiz.jpg hộp câu hỏi, btn-quiz.png nút câu hỏi, bg-host.jpg trang chủ phòng
+
+NHÂN VẬT: 15 người, ảnh char-1 .. char-15 (.gif/.webp/.png), nên dưới 1 MB mỗi file.
+Tên và lời thoại: sửa public/characters.js
+NỀN THÊM: bg-lobby (phòng chờ, tạm dừng), bg-howto (cách chơi), bg-end (kết thúc). Đuôi .jpg .png .gif .webp đều được.

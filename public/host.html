@@ -6,10 +6,10 @@ li{display:flex;gap:12px;justify-content:space-between;padding:10px 14px;margin:
 <section><h1>Scan to play</h1><div id="qr"></div><div id="code">...</div><div id="link"></div></section>
 <section style="flex-grow:1.4"><h1>🏆 Scores (<span id="count">0</span> players)</h1><div id="clock" style="font-size:64px;font-weight:900"></div>
 <div id="setup"><input id="min" type="number" min="0" max="180" value="10"> min <input id="sec" type="number" min="0" max="59" value="0"> sec <button id="start">▶ Start</button></div>
-<button id="reset" hidden>New round</button><ol id="list"></ol></section>
+<div><button id="pause" hidden>⏸ Pause</button><button id="end" hidden style="background:#dc2626">⏹ End now</button><button id="reset" hidden>New round</button></div><ol id="list"></ol></section>
 <script src="qr.js"></script><script src="music.js"></script>
 <script>
-const $=i=>document.getElementById(i);let code='',key='',endAt=0,started=false,sure=false;
+const $=i=>document.getElementById(i);let code='',key='',endAt=0,started=false,sure=false,paused=false,left=0,sureEnd=false;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 async function make(){
   const d=await(await fetch('api/room',{method:'POST'})).json();code=d.code;key=d.key;
@@ -21,18 +21,20 @@ function show(){
   $('code').textContent=code;$('link').textContent=url;$('qr').innerHTML=NovaQR.toSvg(url,{dark:'#000',light:'#fff',margin:2});
 }
 function apply(d){
-  started=d.started;endAt=Date.now()+d.left;$('setup').hidden=started;$('reset').hidden=!started;
+  started=d.started;paused=d.paused;left=d.left;$('pause').hidden=$('end').hidden=!started||!d.left;$('pause').textContent=paused?'▶ Resume':'⏸ Pause';endAt=Date.now()+d.left;$('setup').hidden=started;$('reset').hidden=!started;
   $('count').textContent=d.list.length;
   $('list').innerHTML=d.list.map((p,i)=>`<li><span>${i+1}. ${esc(p.name)}</span><span>${+p.merges} merges, ${+p.score} pts</span></li>`).join('');
   clock();
 }
 function clock(){
-  const s=Math.max(0,Math.ceil((endAt-Date.now())/1000));
+  const s=Math.max(0,Math.ceil((paused?left:endAt-Date.now())/1000));
   $('clock').textContent=!started?'Waiting':s?Math.floor(s/60)+':'+String(s%60).padStart(2,'0'):'Time’s up!';
 }
 const post=async(path,body)=>{const r=await fetch(path,{method:'POST',body:JSON.stringify({code,key,...body})});if(r.ok)apply(await r.json());};
 $('start').onclick=()=>post('api/start',{secs:(+$('min').value||0)*60+(+$('sec').value||0)});
 $('reset').onclick=()=>{if(!sure){sure=true;$('reset').textContent='Tap again to confirm';setTimeout(()=>{sure=false;$('reset').textContent='New round';},3000);return;}sure=false;$('reset').textContent='New round';post('api/reset',{});};
+$('pause').onclick=()=>post(paused?'api/resume':'api/pause',{});
+$('end').onclick=()=>{const b=$('end');if(!sureEnd){sureEnd=true;b.textContent='Tap again to end';setTimeout(()=>{sureEnd=false;b.textContent='⏹ End now';},3000);return;}sureEnd=false;b.textContent='⏹ End now';post('api/end',{});};
 async function tickRoom(){
   try{const r=await fetch('api/room?code='+code);if(r.status===404)await make();else if(r.ok)apply(await r.json());}catch{}
   setTimeout(tickRoom,2000);
