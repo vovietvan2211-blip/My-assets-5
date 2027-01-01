@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="vi">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <style>:root{box-sizing:border-box;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}</style>
-    <title>Ha Long Merge & Preserve - Ghép Di Sản, Bảo Vệ Vịnh</title>
+    <title>Ha Long Merge & Preserve - Merge Heritage, Protect the Bay</title>
 <meta name="claude:search" content="Ha Long Merge & Preserve is a 10 minute merge puzzle in Vietnamese with English quiz questions. Players open material boxes, merge items and deliver heritage protection orders on a 4x4 board.">
-    <!-- Tải Tailwind CSS và Font Inter -->
+    
     <script src="https://cdn.tailwindcss.com/3.4.17"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
     <style>
@@ -17,7 +17,7 @@
             -webkit-user-select: none;
         }
 
-        /* Hiệu ứng chuyển đổi cảnh nền Vịnh Hạ Long theo mốc điểm */
+        /* Hiệu ứng chuyển đổi cảnh nền Vịnh Hạ Long theo mốc pts */
         #bay-bg {
             transition: background 1.5s ease, filter 1.5s ease;
         }
@@ -78,16 +78,16 @@
 </head>
 <body id="bay-bg" class="bay-stage-0 min-h-screen w-full text-slate-800 relative flex flex-col justify-between">
 
-    <!-- LỚP TRANG TRÍ CẢNH NỀN VỊNH HẠ LONG -->
+    
     <div id="scenery-layer" class="fixed inset-0 pointer-events-none overflow-hidden z-0">
-        <!-- Mặt trời (hiện rõ từ mốc 300đ) -->
+        
         <div id="deco-sun" class="absolute top-6 right-12 w-24 h-24 rounded-full bg-yellow-200/80 blur-sm transition-opacity duration-1000 opacity-0 shadow-[0_0_60px_20px_rgba(253,224,71,0.6)]"></div>
-        <!-- Chim bay (hiện từ mốc 300đ) -->
+        
         <div id="deco-birds" class="opacity-0 transition-opacity duration-1000">
             <div class="bird-1 absolute top-16 text-2xl">🕊️</div>
             <div class="bird-2 absolute top-28 text-xl">🦅</div>
         </div>
-        <!-- Đảo đá vôi trang trí (SVG nhẹ nhàng ở chân trời) -->
+        
         <svg class="absolute bottom-0 left-0 w-full h-40 opacity-30 transition-opacity duration-1000" id="deco-islands" viewBox="0 0 1200 200" preserveAspectRatio="none">
             <path class="island-float" d="M0,200 L0,120 Q80,40 160,110 T320,140 L320,200 Z" fill="#0f766e"/>
             <path d="M260,200 L310,90 Q390,10 470,100 T600,150 L600,200 Z" fill="#115e59"/>
@@ -95,75 +95,75 @@
         </svg>
     </div>
 
-    <!-- MÀN HÌNH BẮT ĐẦU (START SCREEN) -->
+    
     <div id="start-screen" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm">
         <div class="bg-white/95 rounded-3xl shadow-2xl max-w-4xl w-full grid grid-cols-1 md:grid-cols-2 overflow-hidden border border-white">
-            <!-- Cột trái: Giới thiệu & Nhập tên -->
+            
             <div class="p-6 sm:p-8 flex flex-col justify-center bg-gradient-to-br from-teal-50 to-cyan-50">
                 <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-teal-100 text-teal-800 text-xs font-bold w-fit mb-3">
-                    <span>🌊</span> DI SẢN THIÊN NHIÊN THẾ GIỚI UNESCO
+                    <span>🌊</span> UNESCO WORLD NATURAL HERITAGE
                 </div>
                 <h1 class="text-3xl sm:text-4xl font-extrabold text-teal-900 leading-tight mb-2">
                     Ha Long<br><span class="text-amber-500">Merge & Preserve</span>
                 </h1>
                 <p class="text-slate-600 text-sm mb-5">
-                    Ghép vật phẩm lên cấp, trả lời trắc nghiệm Tiếng Anh nhận đồ & buff để bảo vệ Vịnh Hạ Long trong <strong>10 phút</strong> tự động!
+                    Merge items, answer English quizzes and protect Ha Long Bay in <strong>10 minutes</strong> !
                 </p>
 
                 <div class="space-y-3 mb-5">
-                    <label for="player-name-input" class="block text-sm font-bold text-slate-700">Nhập tên người chơi:</label>
-                    <input type="text" id="player-name-input" maxlength="20" placeholder="Ví dụ: Việt Văn, Minh Khánh..."
+                    <label for="player-name-input" class="block text-sm font-bold text-slate-700">Your player name:</label>
+                    <input type="text" id="player-name-input" maxlength="20" placeholder="Nickname"
                         class="w-full px-4 py-3 rounded-xl border-2 border-teal-200 focus:border-teal-500 focus:outline-none text-base font-semibold bg-white shadow-inner">
                     <button id="start-btn" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-teal-600 to-emerald-500 hover:from-teal-700 hover:to-emerald-600 text-white font-extrabold text-lg shadow-lg transform active:scale-95 transition">
-                        🚀 Bắt đầu chơi (10 phút)
+                        🚀 Start (10 minutes)
                     </button>
                 </div>
 
                 <div class="text-xs text-slate-500 space-y-1 bg-white/80 p-3 rounded-xl border border-teal-100">
-                    <div><strong>• Ghép đồ:</strong> Chọn hoặc kéo 2 món giống nhau (1+1=2, 2+2=3, 3+3=4).</div>
-                    <div><strong>• Bạo kích (15%):</strong> Cơ hội nhảy vọt +2 cấp hoặc rơi thêm quà!</div>
-                    <div><strong>• Trắc nghiệm:</strong> 10 câu hỏi Tiếng Anh (tự ưu tiên lặp lại câu sai).</div>
+                    <div><strong>• Merge:</strong> Tap or drag 2 matching items (1+1=2, 2+2=3, 3+3=4).</div>
+                    <div><strong>• Lucky (15%):</strong> Jump 2 levels or get a bonus!</div>
+                    <div><strong>• Quiz:</strong> 10 English questions, missed ones repeat.</div>
                 </div>
             </div>
 
-            <!-- Cột phải: Bảng xếp hạng Top 10 -->
+            
             <div class="p-6 sm:p-8 bg-white flex flex-col">
                 <div class="flex items-center justify-between mb-4">
                     <h2 class="text-lg font-extrabold text-slate-800 flex items-center gap-2">
-                        🏆 Bảng Xếp Hạng Top 10
+                        🏆 Top 10 Leaderboard
                     </h2>
-                    <span class="text-xs text-slate-400 font-semibold">Lưu tự động</span>
+                    <span class="text-xs text-slate-400 font-semibold">Auto saved</span>
                 </div>
                 <div id="start-leaderboard" class="flex-1 overflow-y-auto space-y-2 max-h-80 pr-1">
-                    <!-- JS sẽ render danh sách ở đây -->
+                    
                 </div>
             </div>
         </div>
     </div>
 
-    <!-- GIAO DIỆN CHƠI CHÍNH (GAME SCREEN) -->
+    
     <div id="game-screen" class="hidden relative z-10 w-full max-w-5xl mx-auto px-3 sm:px-5 py-3 flex-1 flex flex-col gap-3">
         
-        <!-- THANH THÔNG TIN TRÊN CÙNG (HUD) -->
+        
         <header class="bg-white/90 backdrop-blur-md rounded-2xl p-3 shadow-lg border border-white flex flex-wrap items-center justify-between gap-2">
             <div class="flex items-center gap-3">
                 <div class="w-10 h-10 rounded-xl bg-teal-600 text-white flex items-center justify-center text-xl shadow">🏝️</div>
                 <div>
-                    <div class="text-xs text-slate-500 font-semibold">Người chơi: <span id="hud-player-name" class="text-teal-800 font-bold">--</span></div>
+                    <div class="text-xs text-slate-500 font-semibold">Player: <span id="hud-player-name" class="text-teal-800 font-bold">--</span></div>
                     <div class="flex items-center gap-2">
                         <span class="text-lg font-extrabold text-emerald-700" id="hud-score">0</span>
-                        <span class="text-xs font-bold text-slate-500">Điểm Bảo Tồn</span>
+                        <span class="text-xs font-bold text-slate-500">Conservation Points</span>
                         <span id="buff-badge" class="hidden px-2 py-0.5 rounded-full bg-amber-400 text-amber-950 text-xs font-extrabold animate-bounce">
-                            ⚡ x2 Điểm (<span id="buff-timer">30</span>s)
+                            ⚡ x2 Points (<span id="buff-timer">30</span>s)
                         </span>
                     </div>
                 </div>
             </div>
 
-            <!-- Thanh tiến trình Độ sạch & đẹp của Vịnh Hạ Long -->
+            
             <div class="flex-1 min-w-[180px] max-w-xs mx-2">
                 <div class="flex justify-between text-xs font-bold text-teal-900 mb-1">
-                    <span id="bay-status-text">Độ sạch: Hơi mờ sương</span>
+                    <span id="bay-status-text">Bay: Misty</span>
                     <span id="bay-progress-label">0 / 1000</span>
                 </div>
                 <div class="w-full h-3 bg-slate-200 rounded-full overflow-hidden shadow-inner">
@@ -171,7 +171,7 @@
                 </div>
             </div>
 
-            <!-- Đồng hồ đếm ngược 10:00 -->
+            
             <div class="flex items-center gap-2">
                 <div class="px-4 py-1.5 rounded-xl bg-slate-900 text-white font-mono text-xl font-extrabold shadow-inner flex items-center gap-1.5">
                     <span>⏱️</span>
@@ -180,78 +180,78 @@
             </div>
         </header>
 
-        <!-- KHU VỰC CHƠI CHÍNH: CỘT ĐƠN HÀNG + QUIZ & CỘT BẢNG 4x4 -->
+        
         <main class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start flex-1">
             
-            <!-- CỘT TRÁI (5/12): 2 Đơn hàng bảo tồn + Nút Trắc nghiệm Tiếng Anh -->
+            
             <div class="lg:col-span-5 flex flex-col gap-3">
                 
-                <!-- 2 Đơn hàng Khách hàng / Nhiệm vụ Bảo vệ Di sản -->
+                
                 <div class="bg-white/90 backdrop-blur-md rounded-2xl p-4 shadow-lg border border-white">
                     <div class="flex items-center justify-between mb-3">
                         <h2 class="text-sm font-extrabold text-teal-900 uppercase tracking-wide flex items-center gap-1.5">
-                            📋 Nhiệm vụ Bảo tồn
+                            📋 Conservation Tasks
                         </h2>
-                        <span class="text-xs text-slate-500 font-medium">Giao đồ nhận điểm!</span>
+                        <span class="text-xs text-slate-500 font-medium">Deliver for points!</span>
                     </div>
                     <div id="orders-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-2.5">
-                        <!-- JS sinh 2 thẻ đơn hàng -->
+                        
                     </div>
                 </div>
 
-                <!-- Nút trả lời câu hỏi Tiếng Anh -->
+                
                 <button id="open-quiz-btn" class="w-full py-4 px-5 rounded-2xl bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 text-white shadow-xl border-2 border-amber-300 transform active:scale-95 transition flex items-center justify-between group">
                     <div class="text-left">
                         <div class="text-lg font-extrabold flex items-center gap-2">
-                            <span>🎓</span> Trả lời câu hỏi
+                            <span>🎓</span> Answer a question
                         </div>
-                        <div class="text-xs font-semibold text-amber-100">Nhận vật phẩm ghép & Buff x2 điểm ngẫu nhiên!</div>
+                        <div class="text-xs font-semibold text-amber-100">Get moves and random x2 bonuses!</div>
                     </div>
                     <span class="text-2xl group-hover:translate-x-1 transition">➡️</span>
                 </button>
 
-                <!-- Bảng tra cứu nhanh 3 nhánh ghép -->
+                
                 <div class="bg-white/85 backdrop-blur-md rounded-2xl p-3.5 shadow border border-white text-xs">
-                    <div class="font-bold text-slate-700 mb-2">📖 Công thức ghép (3 nhánh):</div>
+                    <div class="font-bold text-slate-700 mb-2">📖 Merge paths:</div>
                     <div class="space-y-1.5 text-slate-600 font-medium">
                         <div class="flex items-center justify-between bg-emerald-50 px-2 py-1 rounded-lg">
-                            <span class="text-emerald-800 font-bold">Môi trường</span>
+                            <span class="text-emerald-800 font-bold">Environment</span>
                             <span>🛍️ → 🗑️ → 💧 → 🏝️</span>
                         </div>
                         <div class="flex items-center justify-between bg-sky-50 px-2 py-1 rounded-lg">
-                            <span class="text-sky-800 font-bold">Du lịch xanh</span>
+                            <span class="text-sky-800 font-bold">Green tourism</span>
                             <span>🎫 → 🚣 → ⛵ → 🌟</span>
                         </div>
                         <div class="flex items-center justify-between bg-amber-50 px-2 py-1 rounded-lg">
-                            <span class="text-amber-800 font-bold">Giáo dục</span>
+                            <span class="text-amber-800 font-bold">Education</span>
                             <span>📄 → 📋 → 🏛️ → 🏆</span>
                         </div>
                     </div>
                 </div>
             </div>
 
-            <!-- CỘT PHẢI (7/12): Bảng Ghép 4x4 -->
+            
             <div class="lg:col-span-7 flex flex-col items-center">
                 <div class="bg-white/90 backdrop-blur-md rounded-3xl p-4 sm:p-5 shadow-2xl border-2 border-white w-full max-w-[460px]">
                     <div class="flex items-center justify-between mb-3">
-                        <span class="text-sm font-extrabold text-teal-900">🧩 Bảng Ghép (4x4)</span>
-                        <span id="empty-cells-label" class="text-xs font-bold px-2.5 py-1 rounded-full bg-teal-100 text-teal-800">Ô trống: 16</span>
+                        <span class="text-sm font-extrabold text-teal-900">🧩 Merge Board (4x4)</span>
+                        <span id="empty-cells-label" class="text-xs font-bold px-2.5 py-1 rounded-full bg-teal-100 text-teal-800">Empty: 16</span>
                     </div>
 
-                    <!-- Lưới 16 ô -->
+                    
                     <div id="merge-grid" class="grid grid-cols-4 gap-2.5 sm:gap-3 bg-teal-900/10 p-2.5 sm:p-3 rounded-2xl border border-teal-200/60">
-                        <!-- JS sinh 16 ô -->
+                        
                     </div>
 
                     <div class="mt-3 text-center text-xs text-slate-500 font-medium">
-                        Mẹo: Bấm chọn (hoặc kéo thả) 2 món giống nhau để ghép lên cấp cao hơn!
+                        Tip: tap (or drag) 2 matching items to merge them!
                     </div>
                 </div>
             </div>
         </main>
     </div>
 
-    <!-- MODAL TRẮC NGHIỆM TIẾNG ANH -->
+    
     <div id="quiz-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm">
         <div class="bg-white rounded-3xl shadow-2xl max-w-lg w-full p-6 border-2 border-teal-100 pop-in">
             <div class="flex items-center justify-between mb-3">
@@ -261,45 +261,45 @@
                 <button id="close-quiz-btn" class="text-slate-400 hover:text-slate-700 font-bold text-xl leading-none">&times;</button>
             </div>
             <div id="quiz-priority-badge" class="hidden mb-2 text-xs font-bold text-rose-600 flex items-center gap-1">
-                ⚠️ Câu hỏi ưu tiên ôn lại (bạn từng trả lời sai)
+                ⚠️ Review question (you missed it before)
             </div>
             <h3 id="quiz-question-text" class="text-lg font-extrabold text-slate-800 mb-4 leading-snug">
                 Question goes here...
             </h3>
             <div id="quiz-options" class="space-y-2.5 mb-4">
-                <!-- JS sinh 4 đáp án -->
+                
             </div>
             <div id="quiz-feedback" class="hidden p-3 rounded-xl text-sm font-bold text-center"></div>
         </div>
     </div>
 
-    <!-- MODAL KẾT THÚC 10 PHÚT -->
+    
     <div id="end-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/70 backdrop-blur-md">
         <div class="bg-white rounded-3xl shadow-2xl max-w-2xl w-full p-6 sm:p-8 text-center border-4 border-amber-300 pop-in">
             <div class="text-5xl mb-2">🎉</div>
-            <h2 class="text-3xl font-extrabold text-teal-900 mb-1">Hết giờ! (10:00)</h2>
-            <p class="text-slate-600 text-sm mb-4">Cảm ơn <strong id="end-player-name" class="text-teal-700">--</strong> đã chung tay bảo vệ Vịnh Hạ Long!</p>
+            <h2 class="text-3xl font-extrabold text-teal-900 mb-1">Time’s up! (10:00)</h2>
+            <p class="text-slate-600 text-sm mb-4">Thank you <strong id="end-player-name" class="text-teal-700">--</strong> for helping protect Ha Long Bay!</p>
             
             <div class="bg-gradient-to-r from-teal-50 to-emerald-50 rounded-2xl p-4 mb-5 border border-teal-200 inline-block min-w-[220px]">
-                <div class="text-xs font-bold text-slate-500 uppercase">Tổng Điểm Bảo Tồn</div>
+                <div class="text-xs font-bold text-slate-500 uppercase">Total Conservation Points</div>
                 <div id="end-final-score" class="text-4xl font-extrabold text-emerald-700">0</div>
                 <div id="end-bay-rank" class="text-xs font-bold text-teal-800 mt-1">--</div>
             </div>
 
             <div class="text-left mb-5">
-                <h3 class="text-sm font-extrabold text-slate-700 mb-2">🏆 Bảng Xếp Hạng Top 10:</h3>
+                <h3 class="text-sm font-extrabold text-slate-700 mb-2">🏆 Top 10 Leaderboard:</h3>
                 <div id="end-leaderboard" class="max-h-48 overflow-y-auto space-y-1.5 pr-1">
-                    <!-- JS render -->
+                    
                 </div>
             </div>
 
             <button id="play-again-btn" class="px-8 py-3.5 rounded-xl bg-gradient-to-r from-teal-600 to-emerald-500 hover:from-teal-700 hover:to-emerald-600 text-white font-extrabold text-lg shadow-lg transform active:scale-95 transition">
-                🔄 Chơi lượt mới
+                🔄 Play again
             </button>
         </div>
     </div>
 
-    <!-- TOAST THÔNG BÁO -->
+    
     <div id="toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
     <script>
@@ -307,7 +307,7 @@
            1. CẤU HÌNH TRÒ CHƠI (BẠN CÓ THỂ TỰ CHỈNH SỬA DỄ DÀNG Ở ĐÂY)
            ===================================================================== */
 
-        // Thời gian chơi tự động (giây): 10 phút = 600 giây
+        // Thời gian chơi tự động (giây): 10 minutes = 600 giây
         const GAME_DURATION_SECONDS = 600;
 
         // Tỉ lệ rơi cấp độ vật phẩm khi nhận quà từ Quiz
@@ -323,33 +323,33 @@
         // 3 nhánh vật phẩm (dễ dàng thay Emoji bằng icon ảnh PNG nếu bạn muốn)
         const BRANCHES = {
             env: {
-                name: 'Môi trường',
+                name: 'Environment',
                 color: 'bg-emerald-50 border-emerald-200',
                 items: {
-                    1: { emoji: '🛍️', label: 'Túi rác' },
-                    2: { emoji: '🗑️', label: 'Thùng phân loại' },
-                    3: { emoji: '💧', label: 'Lọc nước xanh' },
-                    4: { emoji: '🏝️', label: 'Đảo sinh thái' }
+                    1: { emoji: '🛍️', label: 'Trash bag' },
+                    2: { emoji: '🗑️', label: 'Recycling bin' },
+                    3: { emoji: '💧', label: 'Water filter' },
+                    4: { emoji: '🏝️', label: 'Eco island' }
                 }
             },
             tourism: {
-                name: 'Du lịch xanh',
+                name: 'Green tourism',
                 color: 'bg-sky-50 border-sky-200',
                 items: {
-                    1: { emoji: '🎫', label: 'Vé tàu giấy' },
-                    2: { emoji: '🚣', label: 'Thuyền gỗ' },
-                    3: { emoji: '⛵', label: 'Du thuyền xanh' },
-                    4: { emoji: '🌟', label: 'Khu du lịch UNESCO' }
+                    1: { emoji: '🎫', label: 'Boat ticket' },
+                    2: { emoji: '🚣', label: 'Wooden boat' },
+                    3: { emoji: '⛵', label: 'Green cruise' },
+                    4: { emoji: '🌟', label: 'UNESCO resort' }
                 }
             },
             edu: {
-                name: 'Giáo dục',
+                name: 'Education',
                 color: 'bg-amber-50 border-amber-200',
                 items: {
-                    1: { emoji: '📄', label: 'Tờ rơi' },
-                    2: { emoji: '📋', label: 'Bảng hướng dẫn' },
-                    3: { emoji: '🏛️', label: 'Bảo tàng nhỏ' },
-                    4: { emoji: '🏆', label: 'Biểu tượng Di sản' }
+                    1: { emoji: '📄', label: 'Leaflet' },
+                    2: { emoji: '📋', label: 'Guide board' },
+                    3: { emoji: '🏛️', label: 'Mini museum' },
+                    4: { emoji: '🏆', label: 'Heritage icon' }
                 }
             }
         };
@@ -459,7 +459,7 @@
 
         function saveScoreToLeaderboard(name, pts) {
             const list = getLeaderboard();
-            list.push({ name: name || 'Ẩn danh', score: pts, date: new Date().toLocaleDateString('vi-VN') });
+            list.push({ name: name || 'Anonymous', score: pts, date: new Date().toLocaleDateString('vi-VN') });
             list.sort((a, b) => b.score - a.score);
             const top10 = list.slice(0, 10);
             try {
@@ -472,7 +472,7 @@
             const container = document.getElementById(elementId);
             const list = getLeaderboard();
             if (list.length === 0) {
-                container.innerHTML = `<div class="text-center text-sm text-slate-400 py-6">Chưa có kỷ lục nào. Hãy là người đầu tiên!</div>`;
+                container.innerHTML = `<div class="text-center text-sm text-slate-400 py-6">No records yet. Be the first!</div>`;
                 return;
             }
             container.innerHTML = list.map((entry, idx) => {
@@ -484,7 +484,7 @@
                             <span class="w-6 text-center">${medal}</span>
                             <span class="truncate">${escapeHtml(entry.name)}</span>
                         </div>
-                        <div class="font-extrabold text-emerald-700 whitespace-nowrap">${entry.score} đ</div>
+                        <div class="font-extrabold text-emerald-700 whitespace-nowrap">${entry.score} pts</div>
                     </div>
                 `;
             }).join('');
@@ -538,23 +538,23 @@
 
             if (score >= 1000) {
                 body.classList.add('bay-stage-4');
-                status.textContent = 'Độ sạch: Rạng rỡ chuẩn UNESCO! 🌟';
+                status.textContent = 'Bay: UNESCO shine! 🌟';
                 sun.style.opacity = '1'; birds.style.opacity = '1'; islands.style.opacity = '0.7';
             } else if (score >= 600) {
                 body.classList.add('bay-stage-3');
-                status.textContent = 'Độ sạch: Xanh ngọc rực rỡ 💎';
+                status.textContent = 'Bay: Emerald 💎';
                 sun.style.opacity = '0.9'; birds.style.opacity = '1'; islands.style.opacity = '0.6';
             } else if (score >= 300) {
                 body.classList.add('bay-stage-2');
-                status.textContent = 'Độ sạch: Nước trong xanh 🌊';
+                status.textContent = 'Bay: Clear water 🌊';
                 sun.style.opacity = '0.6'; birds.style.opacity = '1'; islands.style.opacity = '0.5';
             } else if (score >= 100) {
                 body.classList.add('bay-stage-1');
-                status.textContent = 'Độ sạch: Bắt đầu quang đãng 🌤️';
+                status.textContent = 'Bay: Clearing up 🌤️';
                 sun.style.opacity = '0.2'; birds.style.opacity = '0'; islands.style.opacity = '0.4';
             } else {
                 body.classList.add('bay-stage-0');
-                status.textContent = 'Độ sạch: Hơi mờ sương 🌫️';
+                status.textContent = 'Bay: Misty 🌫️';
                 sun.style.opacity = '0'; birds.style.opacity = '0'; islands.style.opacity = '0.3';
             }
         }
@@ -563,7 +563,7 @@
             const finalPts = buffTimeLeft > 0 ? pts * 2 : pts;
             score += finalPts;
             document.getElementById('hud-score').textContent = score;
-            spawnFloatingText(`+${finalPts} điểm${buffTimeLeft > 0 ? ' (x2!)' : ''}`, x, y, '#4ade80');
+            spawnFloatingText(`+${finalPts} pts${buffTimeLeft > 0 ? ' (x2!)' : ''}`, x, y, '#4ade80');
             updateBayVisuals();
         }
 
@@ -647,7 +647,7 @@
                 grid.appendChild(cell);
             });
 
-            document.getElementById('empty-cells-label').textContent = `Ô trống: ${getEmptyIndices().length}`;
+            document.getElementById('empty-cells-label').textContent = `Empty: ${getEmptyIndices().length}`;
         }
 
         function handleCellInteraction(fromIdx, toIdx, clientX, clientY) {
@@ -672,12 +672,12 @@
                 if (Math.random() < LUCKY_MERGE_CHANCE) {
                     if (newLevel < 4 && Math.random() < 0.5) {
                         newLevel = Math.min(4, source.level + 2);
-                        spawnFloatingText('⚡ BẠO KÍCH +2 CẤP!', clientX, clientY, '#facc15');
-                        showToast('🎉 Bạo kích! Nhảy vọt +2 cấp độ!', 'bg-amber-500 text-white');
+                        spawnFloatingText('⚡ LUCKY +2 LEVELS!', clientX, clientY, '#facc15');
+                        showToast('🎉 Lucky! Jumped 2 levels!', 'bg-amber-500 text-white');
                     } else {
-                        spawnFloatingText('🎁 BẠO KÍCH THÊM QUÀ!', clientX, clientY, '#facc15');
+                        spawnFloatingText('🎁 LUCKY BONUS!', clientX, clientY, '#facc15');
                         spawnRandomItem(1);
-                        showToast('🎁 Bạo kích! Rơi thêm 1 vật phẩm Lv1!', 'bg-amber-500 text-white');
+                        showToast('🎁 Lucky! An extra Lv1 item!', 'bg-amber-500 text-white');
                     }
                 } else {
                     spawnFloatingText(`Lv${newLevel}!`, clientX, clientY, '#ffffff');
@@ -728,7 +728,7 @@
                             </div>
                             <div>
                                 <div class="text-xs font-extrabold text-slate-800">${itemData.label}</div>
-                                <div class="text-xs font-bold text-emerald-700">+${order.points} điểm ${buffTimeLeft > 0 ? '(x2)' : ''}</div>
+                                <div class="text-xs font-bold text-emerald-700">+${order.points} pts ${buffTimeLeft > 0 ? '(x2)' : ''}</div>
                             </div>
                         </div>
                         <button onclick="deliverOrder(${idx}, event)" ${isReady ? '' : 'disabled'}
@@ -737,7 +737,7 @@
                                     ? 'bg-emerald-600 hover:bg-emerald-700 text-white shadow cursor-pointer'
                                     : 'bg-slate-200 text-slate-400 cursor-not-allowed'
                             }">
-                            ${isReady ? 'Giao đơn' : 'Chưa đủ'}
+                            ${isReady ? 'Deliver' : 'Not yet'}
                         </button>
                     </div>
                 `;
@@ -752,7 +752,7 @@
 
             board[matchingIdx] = null;
             addScore(order.points, event.clientX, event.clientY);
-            showToast(`✅ Đã giao đơn thành công!`, 'bg-emerald-600 text-white');
+            showToast(`✅ Delivered!`, 'bg-emerald-600 text-white');
             orders[orderIdx] = createRandomOrder();
             renderBoard();
             renderOrders();
@@ -830,9 +830,9 @@
                 if (empties > 0) {
                     const count = (empties >= 2 && Math.random() < 0.45) ? 2 : 1;
                     for (let i = 0; i < count; i++) spawnRandomItem();
-                    spawnedMsg = `Nhận ${count} vật phẩm mới`;
+                    spawnedMsg = `Got ${count} new item`;
                 } else {
-                    spawnedMsg = 'Bảng đầy! Hãy ghép đồ trước nhé';
+                    spawnedMsg = 'Board full! Merge first';
                 }
 
                 // Tỉ lệ 45% nhận Buff ngẫu nhiên
@@ -840,15 +840,15 @@
                 if (Math.random() < 0.45) {
                     if (Math.random() < 0.6) {
                         activateDoublePointsBuff(30);
-                        buffMsg = ' + Buff x2 Điểm (30s)!';
+                        buffMsg = ' + x2 Points (30s)!';
                     } else if (getEmptyIndices().length > 0) {
                         spawnRandomItem(2);
-                        buffMsg = ' + Tặng thêm đồ Lv2!';
+                        buffMsg = ' + Bonus Lv2 item!';
                     }
                 }
 
                 feedback.className = 'p-3 rounded-xl text-sm font-bold text-center bg-emerald-100 text-emerald-800';
-                feedback.textContent = `🎉 Chính xác! ${spawnedMsg}${buffMsg}`;
+                feedback.textContent = `🎉 Correct! ${spawnedMsg}${buffMsg}`;
                 feedback.classList.remove('hidden');
 
                 setTimeout(() => {
@@ -864,7 +864,7 @@
                 }
 
                 feedback.className = 'p-3 rounded-xl text-sm font-bold text-center bg-rose-100 text-rose-800';
-                feedback.textContent = '❌ Chưa đúng rồi! Câu này sẽ lặp lại sau để bạn ôn nhé.';
+                feedback.textContent = '❌ Not quite! This one will come back for practice.';
                 feedback.classList.remove('hidden');
 
                 setTimeout(() => {
@@ -884,7 +884,7 @@
 
         function startGame() {
             const input = document.getElementById('player-name-input').value.trim();
-            playerName = input || 'Chiến sĩ Bảo tồn';
+            playerName = input || 'Conservation Hero';
             score = 0;
             timeLeft = GAME_DURATION_SECONDS;
             buffTimeLeft = 0;
@@ -927,11 +927,11 @@
 
             saveScoreToLeaderboard(playerName, score);
             document.getElementById('end-player-name').textContent = playerName;
-            document.getElementById('end-final-score').textContent = `${score} điểm`;
+            document.getElementById('end-final-score').textContent = `${score} pts`;
 
-            const rankText = score >= 1000 ? '🏆 Huyền thoại Bảo tồn UNESCO!' :
-                             score >= 600  ? '💎 Đại sứ Vịnh Hạ Long' :
-                             score >= 300  ? '🌊 Người bảo vệ Xanh' : '🌱 Mầm non Di sản';
+            const rankText = score >= 1000 ? '🏆 UNESCO Legend!' :
+                             score >= 600  ? '💎 Ha Long Ambassador' :
+                             score >= 300  ? '🌊 Green Guardian' : '🌱 Heritage Rookie';
             document.getElementById('end-bay-rank').textContent = rankText;
 
             renderLeaderboard('end-leaderboard');
@@ -964,16 +964,16 @@
 
 <div id="howto" class="hidden fixed inset-0 z-[60] bg-slate-900/70 flex items-center justify-center p-4">
  <div class="bg-white rounded-3xl p-6 max-w-md w-full max-h-full overflow-y-auto">
-  <h2 class="text-2xl font-extrabold text-teal-900 mb-3">Cách chơi</h2>
+  <h2 class="text-2xl font-extrabold text-teal-900 mb-3">How to play</h2>
   <ol class="list-decimal pl-5 space-y-2 text-sm text-slate-700">
    <li>Trả lời đúng câu hỏi tiếng Anh để nhận hộp 📦.</li>
    <li>Ghép 2 hộp cùng cấp: 📦 → 🧰 → 💎.</li>
    <li>Chọn một hộp rồi bấm <b>Mở hộp</b>. Hộp cấp cao ra đồ tốt hơn.</li>
    <li>Ghép 2 đồ giống nhau để lên cấp (bấm lần lượt 2 ô hoặc kéo thả).</li>
-   <li>Giao đồ cho khách để lấy điểm và học cách bảo vệ vịnh.</li>
-   <li>Xếp hạng theo số lần ghép, bằng nhau thì xét điểm.</li>
+   <li>Giao đồ cho khách để lấy pts và học cách bảo vệ vịnh.</li>
+   <li>Xếp hạng theo số merges, bằng nhau thì xét pts.</li>
   </ol>
-  <button id="go-btn" class="mt-5 w-full py-3 rounded-xl bg-teal-700 text-white font-extrabold">Vào chơi 10 phút</button>
+  <button id="go-btn" class="mt-5 w-full py-3 rounded-xl bg-teal-700 text-white font-extrabold">Play for 10 minutes</button>
  </div>
 </div>
 <script>
@@ -982,10 +982,10 @@ let merges=0,quizReward=false,lastQ=null;
 const BOARD_KEY='halong_merge_v2';
 const $id=i=>document.getElementById(i);
 
-$id('empty-cells-label').insertAdjacentHTML('afterend',`<span class="text-xs font-extrabold text-teal-900 ml-2">Đã ghép: <span id="merge-count">0</span></span>`);
+$id('empty-cells-label').insertAdjacentHTML('afterend',`<span class="text-xs font-extrabold text-teal-900 ml-2">Merges: <span id="merge-count">0</span></span>`);
 $id('merge-grid').insertAdjacentHTML('afterend',`<div class="grid grid-cols-2 gap-2 mt-3">
-<button id="open-box" class="py-3 rounded-xl bg-violet-700 text-white font-extrabold text-sm">Mở hộp đã chọn</button>
-<button id="trash" class="py-3 rounded-xl bg-slate-200 text-slate-700 font-bold text-sm">Bỏ ô đã chọn</button></div>`);
+<button id="open-box" class="py-3 rounded-xl bg-violet-700 text-white font-extrabold text-sm">Open box</button>
+<button id="trash" class="py-3 rounded-xl bg-slate-200 text-slate-700 font-bold text-sm">Discard selected</button></div>`);
 
 $id('open-box').onclick=()=>{
   const it=board[selectedIndex];
@@ -999,7 +999,7 @@ $id('open-box').onclick=()=>{
 };
 $id('trash').onclick=()=>{
   if(!isGameActive)return;
-  if(selectedIndex===null||!board[selectedIndex])return showToast('Hãy chọn một ô trước');
+  if(selectedIndex===null||!board[selectedIndex])return showToast('Select a tile first');
   board[selectedIndex]=null;selectedIndex=null;renderBoard();renderOrders();
 };
 
@@ -1026,7 +1026,7 @@ window.submitQuizAnswer=i=>{
   if(!isGameActive)return;
   quizReward=true;baseSubmit(i);quizReward=false;
   const f=$id('quiz-feedback');
-  f.textContent=f.textContent.replace('vật phẩm mới','hộp mới').replace('đồ Lv2','hộp cấp 2');
+  f.textContent=f.textContent.replace('new item','hộp mới').replace('đồ Lv2','hộp cấp 2');
 };
 const baseQuiz=openQuizModal;
 openQuizModal=()=>{
@@ -1035,7 +1035,7 @@ openQuizModal=()=>{
   lastQ=currentQuiz.id;
 };
 
-const TIPS=['Mang bình nước cá nhân, hạn chế chai nhựa.','Bỏ rác đúng thùng, không vứt xuống biển.','Không bẻ hay chạm vào thạch nhũ trong hang.','Không mua san hô và sinh vật biển quý làm quà.','Chọn tour và tàu thuyền thân thiện môi trường.','Chia sẻ với bạn bè cách giữ gìn di sản.'];
+const TIPS=['Bring your own bottle and avoid plastic.','Use the bins, never litter in the sea.','Do not touch or break cave stalactites.','Do not buy coral or rare sea life.','Choose eco-friendly tours and boats.','Tell friends how to protect heritage.'];
 const baseDeliver=window.deliverOrder;
 window.deliverOrder=(i,e)=>{const s=score;baseDeliver(i,e);if(score>s)showToast('🌱 '+TIPS[Math.floor(Math.random()*TIPS.length)],'bg-teal-800 text-white');};
 
@@ -1047,7 +1047,7 @@ saveScoreToLeaderboard=(name,pts)=>{
 };
 renderLeaderboard=id=>{
   const l=getLeaderboard();
-  $id(id).innerHTML=l.length?l.map((p,i)=>`<div class="flex justify-between gap-2 px-3 py-2 rounded-xl bg-slate-50 text-sm font-bold"><span class="truncate">${i+1}. ${escapeHtml(p.name)}</span><span class="text-emerald-700 whitespace-nowrap">${p.merges} lần ghép, ${p.score} đ</span></div>`).join(''):'<div class="text-center text-sm text-slate-500 py-6">Chơi một ván để lên bảng.</div>';
+  $id(id).innerHTML=l.length?l.map((p,i)=>`<div class="flex justify-between gap-2 px-3 py-2 rounded-xl bg-slate-50 text-sm font-bold"><span class="truncate">${i+1}. ${escapeHtml(p.name)}</span><span class="text-emerald-700 whitespace-nowrap">${p.merges} merges, ${p.score} pts</span></div>`).join(''):'<div class="text-center text-sm text-slate-500 py-6">Play a round to join the board.</div>';
 };
 
 const baseStart=startGame;
@@ -1059,7 +1059,7 @@ $id('go-btn').onclick=()=>{
   quizReward=true;spawnRandomItem();spawnRandomItem();quizReward=false;
 };
 const baseEnd=endGame;
-endGame=()=>{baseEnd();$id('end-final-score').textContent=`${merges} lần ghép, ${score} điểm`;};
+endGame=()=>{baseEnd();$id('end-final-score').textContent=`${merges} merges, ${score} pts`;};
 </script>
 <style>#start-screen{overflow-y:auto;align-items:flex-start}#start-screen>div{margin:auto}
 .side{position:fixed;bottom:0;max-height:55vh;max-width:18vw;z-index:1;pointer-events:none}
@@ -1069,36 +1069,36 @@ endGame=()=>{baseEnd();$id('end-final-score').textContent=`${merges} lần ghép
 let online=false,room='',streak=0,pushTimer=null;
 const pid=Math.random().toString(36).slice(2);
 const rnd=a=>a[Math.floor(Math.random()*a.length)];
-const nick=()=>rnd(['Rái Cá','Cá Heo','Rùa Biển','Hải Âu','San Hô','Sao Biển','Mực Con','Cua Đá'])+' '+rnd(['Xanh','Nhanh Nhẹn','Tinh Nghịch','May Mắn','Chăm Chỉ'])+' '+Math.floor(Math.random()*90+10);
+const nick=()=>rnd(['Happy','Brave','Sunny'])+' '+rnd(['Otter','Dolphin','Turtle','Seagull','Coral','Starfish','Squid','Crab'])+' '+rnd(['Blue','Swift','Playful','Lucky','Busy'])+' '+Math.floor(Math.random()*90+10);
 
 const nameIn=$id('player-name-input');
-nameIn.placeholder='Biệt danh của bạn';nameIn.value=nick();
-nameIn.insertAdjacentHTML('afterend','<button id="dice" class="text-xs font-bold text-teal-800 underline">🎲 Đổi tên ngẫu nhiên</button>');
+nameIn.placeholder='Your nickname';nameIn.value=nick();
+nameIn.insertAdjacentHTML('afterend','<button id="dice" class="text-xs font-bold text-teal-800 underline">🎲 Random name</button>');
 $id('dice').onclick=()=>nameIn.value=nick();
 $id('play-again-btn').addEventListener('click',()=>{clearInterval(pushTimer);nameIn.value=nick();});
 nameIn.insertAdjacentHTML('beforebegin',`<div id="room-box" class="hidden space-y-2">
-<div class="flex gap-2"><input id="room-in" maxlength="5" placeholder="Mã phòng" class="min-w-0 flex-1 px-3 py-2 rounded-xl border-2 border-teal-200 font-bold uppercase">
+<div class="flex gap-2"><input id="room-in" maxlength="5" placeholder="Room code" class="min-w-0 flex-1 px-3 py-2 rounded-xl border-2 border-teal-200 font-bold uppercase">
 <button id="make-room" class="px-3 rounded-xl bg-amber-500 text-white font-extrabold">Tạo phòng</button></div>
 <div id="invite" class="text-center text-xs break-all"></div></div>
 <p id="room-msg" class="text-xs font-bold text-rose-700"></p>`);
 const showInvite=c=>{
   const url=location.origin+location.pathname+'?room='+c;
-  $id('invite').innerHTML=(window.NovaQR?'<div class="w-36 mx-auto">'+NovaQR.toSvg(url,{dark:'#000',light:'#fff',margin:2})+'</div>':'')+'Gửi bạn bè: '+escapeHtml(url);
+  $id('invite').innerHTML=(window.NovaQR?'<div class="w-36 mx-auto">'+NovaQR.toSvg(url,{dark:'#000',light:'#fff',margin:2})+'</div>':'')+'Share: '+escapeHtml(url);
 };
 const api=async(u,o)=>{const r=await fetch(u,o);if(!r.ok)throw 0;return r.json();};
 $id('make-room').onclick=async()=>{try{const d=await api('api/room',{method:'POST'});$id('room-in').value=d.code;showInvite(d.code);$id('room-msg').textContent='';}catch{$id('room-msg').textContent='Chưa tạo được phòng, thử lại nhé.';}};
 (async()=>{
-  try{await fetch('api/room?code=-').then(r=>{if(!(r.headers.get('content-type')||'').includes('json'))throw 0;});online=true;$id('room-box').classList.remove('hidden');
+  try{await fetch('api/room?code=-').then(r=>{if(!(r.headers.get('content-type')||'').includes('json'))throw 0;});online=true;$id('room-box').classList.remove('hidden');$id('room-in').value='HLBAY';
     const c=new URLSearchParams(location.search).get('room');if(c){$id('room-in').value=c.slice(0,5);}}
   catch{$id('room-msg').textContent='Bản xem thử: chơi một mình. Tạo phòng cần chạy server.';}
 })();
 
-$id('start-btn').parentElement.nextElementSibling.outerHTML=`<div class="text-sm bg-white p-3 rounded-xl border border-teal-200"><b class="text-teal-900">Bạn là người giữ vịnh. Cách chơi:</b>
+$id('start-btn').parentElement.nextElementSibling.outerHTML=`<div class="text-sm bg-white p-3 rounded-xl border border-teal-200"><b class="text-teal-900">You are the bay keeper. How to play:</b>
 <div class="grid grid-cols-2 gap-2 mt-2 text-center text-xs">
-<div class="bg-amber-50 rounded-lg p-2">🎓<br>1. Đáp đúng, chọn quà bí ẩn</div><div class="bg-violet-50 rounded-lg p-2">🏭<br>2. Bấm nguồn để ra đồ</div>
-<div class="bg-emerald-50 rounded-lg p-2">🛍️+🛍️<br>3. Ghép đồ lên cấp</div><div class="bg-sky-50 rounded-lg p-2">🧳<br>4. Giúp du khách, nhận điểm</div></div></div>`;
+<div class="bg-amber-50 rounded-lg p-2">🎓<br>1. Answer and pick a gift</div><div class="bg-violet-50 rounded-lg p-2">🏭<br>2. Tap a source for items</div>
+<div class="bg-emerald-50 rounded-lg p-2">🛍️+🛍️<br>3. Merge to level up</div><div class="bg-sky-50 rounded-lg p-2">🧳<br>4. Help tourists, score</div></div></div>`;
 
-const GUESTS=[['👩‍🦰','Emma','Tôi muốn giúp vịnh sạch hơn. Bạn có'],['👨','Kenji','Chuyến tham quan của tôi đang cần'],['👩','Sofia','Tôi đang tìm hiểu di sản, cho tôi xin'],['🧑','Minjun','Nhóm bạn tôi cần']];
+const GUESTS=[['👩‍🦰','Emma','I want a cleaner bay. Do you have'],['👨','Kenji','My tour needs'],['👩','Sofia','I am studying heritage. May I have'],['🧑','Minjun','My friends need']];
 const art=(file,set)=>{const i=new Image();i.onload=()=>set(file);i.src='img/'+file;};
 const tag=(f,c)=>`<img src="img/${f}" class="${c} object-contain" alt="">`;
 Object.entries({env:'env',tourism:'tour',edu:'edu',box:'box'}).forEach(([k,p])=>Object.entries(BRANCHES[k].items).forEach(([l,it])=>art(`${p}-${l}.png`,f=>{it.emoji=tag(f,'w-10 h-10 pointer-events-none');if(isGameActive){renderBoard();renderOrders();}})));
@@ -1114,9 +1114,9 @@ renderOrders=()=>{$id('orders-container').innerHTML=orders.map((o,i)=>{
   const it=BRANCHES[o.branch].items[o.level],g=GUESTS[o.guest],ok=board.some(c=>c&&c.branch===o.branch&&c.level===o.level);
   return `<div class="p-3 rounded-xl border-2 ${ok?'bg-emerald-50 order-ready':'bg-slate-50'}"><div class="flex gap-2 items-start"><div class="text-4xl">${g[0]}</div>
   <div class="flex-1 bg-white rounded-xl p-2 text-xs"><b>${g[1]}:</b> “${g[2]} <b>${it.label}</b> (Lv${o.level}).”</div><div class="text-2xl">${it.emoji}</div></div>
-  <button onclick="deliverOrder(${i},event)" ${ok?'':'disabled'} class="mt-2 w-full py-2 rounded-lg text-xs font-extrabold ${ok?'bg-emerald-700 text-white':'bg-slate-200 text-slate-500'}">${ok?'Giao cho '+g[1]:'Chưa có đồ'} (+${o.points*(buffTimeLeft>0?2:1)} điểm)</button></div>`;}).join('');};
+  <button onclick="deliverOrder(${i},event)" ${ok?'':'disabled'} class="mt-2 w-full py-2 rounded-lg text-xs font-extrabold ${ok?'bg-emerald-700 text-white':'bg-slate-200 text-slate-500'}">${ok?'Give to '+g[1]:'Not yet'} (+${o.points*(buffTimeLeft>0?2:1)} pts)</button></div>`;}).join('');};
 
-const giveBox=level=>{const e=getEmptyIndices();if(!e.length){showToast('Bảng đầy! Đóng câu hỏi để dọn chỗ');return false;}board[rnd(e)]={branch:'box',level};renderBoard();return true;};
+const giveBox=level=>{const e=getEmptyIndices();if(!e.length){showToast('Board full! Close the quiz to make room');return false;}board[rnd(e)]={branch:'box',level};renderBoard();return true;};
 const prevSubmit=window.submitQuizAnswer;
 window.submitQuizAnswer=i=>{
   if(!isGameActive||isAnsweringQuiz)return;
@@ -1129,14 +1129,14 @@ window.submitQuizAnswer=i=>{
   const names=new Map([[gifts[0],0]]);
   const f=$id('quiz-feedback');
   f.className='p-3 rounded-xl text-sm font-bold text-center bg-amber-100';
-  f.innerHTML=`Đúng rồi! 🔥 Chuỗi ${streak}. ${big?'Có rương lớn đang ẩn! ':''}Chọn 1 quà:<div class="flex justify-center gap-3 mt-2">${[0,1,2].map(n=>`<button class="gift text-4xl p-3 bg-white rounded-xl" data-n="${n}">🎁</button>`).join('')}</div>`;
-  f.querySelectorAll('.gift').forEach(b=>b.onclick=()=>{if(!isGameActive||!gifts[b.dataset.n]())return;f.textContent='Đã nhận quà!';setTimeout(()=>$id('quiz-modal').classList.add('hidden'),700);});
+  f.innerHTML=`Correct! 🔥 Streak ${streak}. ${big?'Có rương lớn đang ẩn! ':''}Pick a gift:<div class="flex justify-center gap-3 mt-2">${[0,1,2].map(n=>`<button class="gift text-4xl p-3 bg-white rounded-xl" data-n="${n}">🎁</button>`).join('')}</div>`;
+  f.querySelectorAll('.gift').forEach(b=>b.onclick=()=>{if(!isGameActive||!gifts[b.dataset.n]())return;f.textContent='Gift received!';setTimeout(()=>$id('quiz-modal').classList.add('hidden'),700);});
 };
 
 const push=async()=>{if(!room)return;try{
   const d=await api('api/score',{method:'POST',body:JSON.stringify({code:room,id:pid,name:playerName,merges,score})});
-  const html=d.list.slice(0,10).map((p,i)=>`<div class="flex justify-between text-xs font-bold py-1"><span>${i+1}. ${escapeHtml(p.name)}</span><span>${p.merges} ghép, ${p.score} đ</span></div>`).join('');
-  $id('live').innerHTML=`<b class="text-sm">Phòng ${escapeHtml(room)}</b>`+html;$id('end-leaderboard').innerHTML=html;
+  const html=d.list.slice(0,10).map((p,i)=>`<div class="flex justify-between text-xs font-bold py-1"><span>${i+1}. ${escapeHtml(p.name)}</span><span>${p.merges} merges, ${p.score} pts</span></div>`).join('');
+  $id('live').innerHTML=`<b class="text-sm">Room ${escapeHtml(room)}</b>`+html;$id('end-leaderboard').innerHTML=html;
 }catch{}};
 $id('orders-container').parentElement.insertAdjacentHTML('afterend','<div id="live" class="bg-white/90 rounded-2xl p-3 empty:hidden"></div>');
 const go=$id('go-btn').onclick;
@@ -1144,7 +1144,7 @@ $id('go-btn').onclick=()=>{streak=0;orders=[];go();clearInterval(pushTimer);push
 const howStart=startGame;
 startGame=async()=>{
   room='';
-  if(online){const c=$id('room-in').value.trim().toUpperCase();try{await api('api/room?code='+encodeURIComponent(c));room=c;}catch{$id('room-msg').textContent='Hãy quét QR của chủ phòng hoặc nhập đúng mã phòng.';return;}}
+  if(online){const c=$id('room-in').value.trim().toUpperCase();try{await api('api/room?code='+encodeURIComponent(c));room=c;}catch{$id('room-msg').textContent='Scan the host’s QR or enter the right code.';return;}}
   howStart();
 };
 const prevEnd=endGame;
@@ -1159,15 +1159,15 @@ endGame=()=>{prevEnd();clearInterval(pushTimer);push();};
 #side{grid-area:side}#game-screen>header{grid-area:top}#mid{grid-area:mid}#boardbox{grid-area:board}#corner{grid-area:corner}}
 </style>
 <script>
-BRANCHES.culture={name:'Văn hóa',color:'bg-rose-50 border-rose-200',items:{1:{emoji:'🐚',label:'Vỏ sò cổ'},2:{emoji:'🏺',label:'Gốm cổ'},3:{emoji:'🛶',label:'Làng chài'},4:{emoji:'🏯',label:'Di sản văn hóa'}}};
+BRANCHES.culture={name:'Culture',color:'bg-rose-50 border-rose-200',items:{1:{emoji:'🐚',label:'Old shell'},2:{emoji:'🏺',label:'Ancient pottery'},3:{emoji:'🛶',label:'Fishing village'},4:{emoji:'🏯',label:'Cultural heritage'}}};
 BRANCH_KEYS.push('culture');
 Object.entries(BRANCHES.culture.items).forEach(([l,it])=>art(`culture-${l}.png`,f=>it.emoji=tag(f,'w-10 h-10 pointer-events-none')));
-const GEN=[['env','♻️','Môi trường'],['tourism','⚓','Du lịch'],['edu','📚','Giáo dục'],['culture','🏮','Văn hóa']];
+const GEN=[['env','♻️','Environment'],['tourism','⚓','Tourism'],['edu','📚','Education'],['culture','🏮','Culture']];
 const RATES=[[1,0,0],[.75,.25,0],[.5,.4,.1],[.3,.45,.25]];
 let genLv=[1,1,1,1],charges=12,parts=0,combo=0;
 const gs=$id('game-screen'),main=gs.querySelector('main'),boardBox=$id('merge-grid').parentElement;
 const el=(id,html='')=>{const d=document.createElement('div');d.id=id;d.innerHTML=html;gs.appendChild(d);return d;};
-const side=el('side',`<button id="bxh" class="py-2 rounded-xl bg-white font-extrabold text-teal-900">🏆 Bảng xếp hạng</button><div id="rank"></div><div id="hero">🧑‍✈️</div><div id="picks" class="flex justify-center gap-2"></div>`);
+const side=el('side',`<button id="bxh" class="py-2 rounded-xl bg-white font-extrabold text-teal-900">🏆 Leaderboard</button><div id="rank"></div><div id="hero">🧑‍✈️</div><div id="picks" class="flex justify-center gap-2"></div>`);
 const mid=el('mid');mid.className='flex flex-col gap-2';
 mid.append($id('open-quiz-btn'),$id('orders-container').parentElement);
 const live=$id('live');boardBox.id='boardbox';gs.appendChild(boardBox);el('corner');main.remove();
@@ -1176,16 +1176,16 @@ $id('bxh').onclick=()=>{if(!room)renderLeaderboard('live');$id('rank').classList
 $id('merge-grid').insertAdjacentHTML('beforebegin','<div id="stock" class="text-xs font-extrabold text-center my-1"></div><div id="gens" class="grid grid-cols-4 gap-2 mb-2"></div>');
 $id('open-box').classList.add('hidden');
 const drawGens=()=>{
-  $id('stock').textContent=`⚡ ${charges} lượt lấy đồ, 🔧 ${parts} linh kiện`;
-  $id('gens').innerHTML=GEN.map((g,i)=>`<div class="text-center"><button data-g="${i}" class="w-full py-2 rounded-xl bg-teal-700 text-white text-2xl">${g[3]||g[1]}</button><div class="text-[10px] font-bold">${g[2]} Lv${genLv[i]}</div><button data-u="${i}" class="text-[10px] font-extrabold px-2 rounded ${parts&&genLv[i]<4?'bg-amber-400':'bg-slate-200 text-slate-400'}">Nâng cấp</button></div>`).join('');
+  $id('stock').textContent=`⚡ ${charges} moves, 🔧 ${parts} parts`;
+  $id('gens').innerHTML=GEN.map((g,i)=>`<div class="text-center"><button data-g="${i}" class="w-full py-2 rounded-xl bg-teal-700 text-white text-2xl">${g[3]||g[1]}</button><div class="text-[10px] font-bold">${g[2]} Lv${genLv[i]}</div><button data-u="${i}" class="text-[10px] font-extrabold px-2 rounded ${parts&&genLv[i]<4?'bg-amber-400':'bg-slate-200 text-slate-400'}">Upgrade</button></div>`).join('');
 };
 GEN.forEach((g,i)=>art(`gen-${i+1}.png`,f=>{g[3]=tag(f,'w-9 h-9 mx-auto');drawGens();}));
 $id('gens').onclick=e=>{
   const b=e.target.closest('button');if(!b||!isGameActive)return;
-  if(b.dataset.u!==undefined){const i=+b.dataset.u;if(!parts||genLv[i]>=4)return showToast(genLv[i]>=4?'Nguồn này đã Lv4':'Trả lời câu hỏi để kiếm linh kiện');parts--;genLv[i]++;return drawGens();}
+  if(b.dataset.u!==undefined){const i=+b.dataset.u;if(!parts||genLv[i]>=4)return showToast(genLv[i]>=4?'This source is already Lv4':'Answer questions to earn parts');parts--;genLv[i]++;return drawGens();}
   const i=+b.dataset.g,free=getEmptyIndices();
-  if(!charges)return showToast('Hết lượt. Trả lời câu hỏi để lấy thêm');
-  if(!free.length)return showToast('Bảng đầy. Hãy ghép hoặc bỏ bớt đồ');
+  if(!charges)return showToast('No moves. Answer a question for more');
+  if(!free.length)return showToast('Board full. Merge or discard');
   const q=RATES[genLv[i]-1],r=Math.random(),level=r<q[0]?1:r<q[0]+q[1]?2:3;
   charges--;board[rnd(free)]={branch:GEN[i][0],level};renderBoard();renderOrders();drawGens();
 };
@@ -1199,17 +1199,17 @@ window.submitQuizAnswer=i=>{
   charges+=4;drawGens();
   const gifts=[()=>charges+=combo%3===0?12:5,()=>parts+=combo%3===0?2:1,()=>activateDoublePointsBuff(30)].sort(()=>Math.random()-.5);
   const f=$id('quiz-feedback');f.className='p-3 rounded-xl text-sm font-bold text-center bg-amber-100';
-  f.innerHTML=`Đúng rồi, +4 lượt! Chuỗi ${combo}. Chọn 1 quà:<div class="flex justify-center gap-3 mt-2">${[0,1,2].map(n=>`<button class="gift text-4xl p-3 bg-white rounded-xl" data-n="${n}">🎁</button>`).join('')}</div>`;
+  f.innerHTML=`Correct, +4 moves! Streak ${combo}. Pick a gift:<div class="flex justify-center gap-3 mt-2">${[0,1,2].map(n=>`<button class="gift text-4xl p-3 bg-white rounded-xl" data-n="${n}">🎁</button>`).join('')}</div>`;
   let taken=false;
-  f.querySelectorAll('.gift').forEach(b=>b.onclick=()=>{if(taken||!isGameActive)return;taken=true;gifts[b.dataset.n]();drawGens();f.textContent='Đã nhận quà!';setTimeout(()=>$id('quiz-modal').classList.add('hidden'),700);});
+  f.querySelectorAll('.gift').forEach(b=>b.onclick=()=>{if(taken||!isGameActive)return;taken=true;gifts[b.dataset.n]();drawGens();f.textContent='Gift received!';setTimeout(()=>$id('quiz-modal').classList.add('hidden'),700);});
 };
 const oldGo=$id('go-btn').onclick;
 $id('go-btn').onclick=()=>{genLv=[1,1,1,1];charges=12;parts=0;combo=0;oldGo();board=board.map(c=>c&&c.branch==='box'?null:c);renderBoard();renderOrders();drawGens();};
-$id('howto').querySelector('ol').innerHTML=['Bấm 1 trong 4 nguồn để lấy đồ (tốn 1 lượt).','Ghép 2 đồ giống nhau để lên cấp.','Làm 3 nhiệm vụ của du khách để lấy điểm.','Trả lời đúng để nhận lượt và quà bí ẩn.','Dùng linh kiện nâng nguồn tới Lv4 để dễ ra đồ cấp cao.','Xếp hạng theo số lần ghép.'].map(t=>`<li>${t}</li>`).join('');
+$id('howto').querySelector('ol').innerHTML=['Tap 1 of 4 sources for an item (1 move).','Merge 2 matching items to level up.','Complete 3 tourist tasks for points.','Answer correctly for moves and gifts.','Use parts to upgrade sources up to Lv4.','Ranked by number of merges.'].map(t=>`<li>${t}</li>`).join('');
 const found=(base,set)=>{const ex=['gif','webp','png'];const go=k=>{if(k>2)return;const i=new Image();i.onload=()=>set(i.src);i.onerror=()=>go(k+1);i.src=`img/${base}.${ex[k]}`;};go(0);};
 ['🧑‍✈️','👩‍🎓','👨‍🌾','🧜'].forEach((face,n)=>{
   const b=document.createElement('button');b.className='text-2xl bg-white rounded-lg px-2';b.textContent=face;let src='';
-  const show=()=>$id('hero').innerHTML=src?`<img src="${src}" alt="Nhân vật">`:face;
+  const show=()=>$id('hero').innerHTML=src?`<img src="${src}" alt="Character">`:face;
   b.onclick=show;$id('picks').appendChild(b);found(`char-${n+1}`,s=>{src=s;if(!n)show();});
 });
 art('bg-left.jpg',f=>side.style.backgroundImage=`url(img/${f})`);
@@ -1217,7 +1217,7 @@ art('corner.png',f=>$id('corner').innerHTML=tag(f,''));
 drawGens();
 </script>
 <script src="music.js"></script>
-<script>$id('make-room').remove();if(!new URLSearchParams(location.search).get('room'))$id('room-box').insertAdjacentHTML('beforebegin','<a href="host.html" target="_top" class="block text-center py-3 rounded-xl bg-amber-500 text-white font-extrabold">Tạo phòng (dành cho chủ phòng)</a>');$id('room-in').addEventListener('input',()=>$id('room-msg').textContent='');</script>
+<script>$id('make-room').remove();if(!new URLSearchParams(location.search).get('room'))$id('room-box').insertAdjacentHTML('beforebegin','<a href="host.html" target="_top" class="block text-center py-3 rounded-xl bg-amber-500 text-white font-extrabold">Host screen</a>');$id('room-in').addEventListener('input',()=>$id('room-msg').textContent='');</script>
 <style>
 #game-screen:not(.hidden){display:grid!important;grid-template-columns:20fr 30fr 50fr!important;grid-template-rows:auto minmax(0,1fr)!important;grid-template-areas:"side top top" "side mid board"!important;height:100vh!important;max-width:none!important;width:100%!important;margin:0!important;padding:8px!important;gap:8px!important;overflow:hidden;box-sizing:border-box}
 #game-screen>*{margin:0!important;min-height:0!important}

@@ -1,18 +1,14 @@
-<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Chủ phòng - Ha Long</title>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ha Long - Host</title>
 <style>body{margin:0;min-height:100vh;background:#134e4a url(img/bg-host.jpg) center/cover;color:#0f172a;font-family:system-ui,sans-serif;display:flex;flex-wrap:wrap;gap:24px;padding:24px;box-sizing:border-box;align-items:stretch}
 section{background:#fff;border-radius:24px;padding:24px;flex:1 1 320px;text-align:center}
 #qr svg{width:min(100%,55vh);height:auto}#code{font-size:56px;font-weight:900;letter-spacing:6px;margin:8px}
 li{display:flex;gap:12px;justify-content:space-between;padding:10px 14px;margin:6px 0;background:#f0fdfa;border-radius:12px;font-size:22px;font-weight:700}ol{padding:0}</style></head><body>
-<section><h1>Quét mã để chơi</h1><div id="qr"></div><div id="code">...</div><div id="link"></div></section>
-<section style="flex-grow:1.4"><h1>🏆 Bảng điểm (<span id="count">0</span> người)</h1><ol id="list"></ol></section>
+<section><h1>Scan to play</h1><div id="qr"></div><div id="code">...</div><div id="link"></div></section>
+<section style="flex-grow:1.4"><h1>🏆 Scores (<span id="count">0</span> players)</h1><ol id="list"></ol></section>
 <script src="qr.js"></script><script src="music.js"></script>
 <script>
-const $=i=>document.getElementById(i);let code='';
+const $=i=>document.getElementById(i);const code='HLBAY';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-async function make(){
-  const r=await fetch('api/room',{method:'POST'});code=(await r.json()).code;
-  try{localStorage.setItem('host_room',code);}catch{}
-}
 function show(){
   const url=location.origin+'/?room='+code;
   $('code').textContent=code;$('link').textContent=url;$('qr').innerHTML=NovaQR.toSvg(url,{dark:'#000',light:'#fff',margin:2});
@@ -20,13 +16,10 @@ function show(){
 async function tick(){
   try{
     const r=await fetch('api/room?code='+code);
-    if(r.status===404){await make();show();}
-    else if(r.ok){const {list}=await r.json();$('count').textContent=list.length;
-      $('list').innerHTML=list.map((p,i)=>`<li><span>${i+1}. ${esc(p.name)}</span><span>${+p.merges} ghép, ${+p.score} đ</span></li>`).join('');}
+    if(r.ok){const {list}=await r.json();$('count').textContent=list.length;
+      $('list').innerHTML=list.map((p,i)=>`<li><span>${i+1}. ${esc(p.name)}</span><span>${+p.merges} merges, ${+p.score} pts</span></li>`).join('');}
   }catch{}
   setTimeout(tick,3000);
 }
-(async()=>{try{code=localStorage.getItem('host_room')||'';}catch{}
-  try{if(!code||!(await fetch('api/room?code='+code)).ok)await make();}catch{}
-  if(code)show();tick();})();
+show();tick();
 </script></body></html>
