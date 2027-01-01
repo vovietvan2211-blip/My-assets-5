@@ -1223,7 +1223,10 @@ try{pick=+localStorage.getItem('halong_char')||0;}catch{}
 const who=()=>CHARACTERS[pick]||CHARACTERS[0];
 const speak=()=>{const b=$id('bubble');b.textContent=rnd(who().lines);b.hidden=false;clearTimeout(bubbleTimer);bubbleTimer=setTimeout(()=>b.hidden=true,3500);};
 const showHero=n=>{pick=CHARACTERS[n]?n:0;const c=who(),mine=pick;$id('hero').innerHTML=c.icon;
-  found(`char-${pick+1}`,s=>{if(mine===pick)$id('hero').innerHTML=`<img src="${s}" alt="${c.name}">`;});
+  const side=$id('side'),old=$id('fullchar');if(old)old.remove();
+  let full=false;
+  found(`char-${pick+1}-full`,s=>{if(mine!==pick||$id('fullchar'))return;full=true;$id('hero').innerHTML='';side.insertAdjacentHTML('afterbegin',`<img id="fullchar" src="${s}" alt="${c.name}">`);});
+  found(`char-${pick+1}`,s=>{if(mine===pick&&!full)$id('hero').innerHTML=`<img src="${s}" alt="${c.name}">`;});
   try{localStorage.setItem('halong_char',pick);}catch{}};
 $id('hero').insertAdjacentHTML('beforebegin','<div id="bubble" hidden></div>');
 $id('hero').onclick=speak;
@@ -1360,5 +1363,7 @@ setInterval(()=>{if(isGameActive&&parts&&getEmptyIndices().length)drawGens();},5
 <style>#hero{cursor:pointer;min-height:0!important}#hero img{max-height:42vh!important}
 #bubble{background:#fff;border-radius:16px;padding:8px 10px;font-size:14px;font-weight:700;text-align:center;color:#134e4a}</style>
 <style>#hero{position:relative;flex:1!important}#hero img{position:absolute;inset:0;width:100%;height:100%;max-height:none!important;max-width:none!important;object-fit:contain}</style>
+<style>#side{position:relative;overflow:hidden!important}#side>*{position:relative;z-index:1}
+#side>#fullchar{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;pointer-events:none}</style>
 </body>
 </html>
