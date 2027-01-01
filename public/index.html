@@ -1217,6 +1217,6 @@ art('corner.png',f=>$id('corner').innerHTML=tag(f,''));
 drawGens();
 </script>
 <script src="music.js"></script>
-<script>$id('make-room').remove();$id('room-in').addEventListener('input',()=>$id('room-msg').textContent='');</script>
+<script>$id('make-room').remove();if(!new URLSearchParams(location.search).get('room'))$id('room-box').insertAdjacentHTML('beforebegin','<a href="host.html" class="block text-center py-3 rounded-xl bg-amber-500 text-white font-extrabold">Tạo phòng (dành cho chủ phòng)</a>');$id('room-in').addEventListener('input',()=>$id('room-msg').textContent='');</script>
 </body>
 </html>
