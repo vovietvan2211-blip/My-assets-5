@@ -1170,8 +1170,8 @@ const el=(id,html='')=>{const d=document.createElement('div');d.id=id;d.innerHTM
 const side=el('side',`<button id="bxh" class="py-2 rounded-xl bg-white font-extrabold text-teal-900">🏆 Bảng xếp hạng</button><div id="rank"></div><div id="hero">🧑‍✈️</div><div id="picks" class="flex justify-center gap-2"></div>`);
 const mid=el('mid');mid.className='flex flex-col gap-2';
 mid.append($id('open-quiz-btn'),$id('orders-container').parentElement);
-boardBox.id='boardbox';gs.appendChild(boardBox);el('corner');main.remove();
-$id('rank').append($id('live'));$id('rank').className='hidden bg-white/95 rounded-xl p-2';
+const live=$id('live');boardBox.id='boardbox';gs.appendChild(boardBox);el('corner');main.remove();
+$id('rank').append(live);$id('rank').className='hidden bg-white/95 rounded-xl p-2';
 $id('bxh').onclick=()=>{if(!room)renderLeaderboard('live');$id('rank').classList.toggle('hidden');};
 $id('merge-grid').insertAdjacentHTML('beforebegin','<div id="stock" class="text-xs font-extrabold text-center my-1"></div><div id="gens" class="grid grid-cols-4 gap-2 mb-2"></div>');
 $id('open-box').classList.add('hidden');
