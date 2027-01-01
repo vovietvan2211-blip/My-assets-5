@@ -1,0 +1,14 @@
+CHẠY TRÊN MÁY: cài Node.js 18 trở lên, mở terminal ở thư mục này, gõ: npm start
+rồi mở http://localhost:3000
+ĐƯA LÊN MẠNG (ví dụ Render, giống Nova City): Build: npm install, Start: npm start
+
+GẮN ĐỒ HỌA: bỏ file vào public/img (tên đúng, chữ thường). Thiếu file nào thì game hiện như cũ.
+Vật phẩm: env-1..4.png, tour-1..4.png, edu-1..4.png (vuông 512x512, nền trong)
+Du khách: guest-1..4.png (Emma, Kenji, Sofia, Minjun)
+Nền: bg-0.jpg .. bg-4.jpg (từ mờ sương đến sạch đẹp)
+Trang trí hai bên: left.png, right.png (nền trong)
+
+BỐ CỤC THEO BẢN VẼ
+Nhân vật động: char-1..4 (.gif, .webp hoặc .png động), nền trong, khoảng 600x900, dưới 3 MB mỗi file
+Nền bên nhân vật: bg-left.jpg (dọc, 480x1080). Nền bên chơi: bg-0..4.jpg
+Nhánh văn hóa: culture-1..4.png. 4 nguồn: gen-1..4.png. Góc phải trên: corner.png

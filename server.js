@@ -1,0 +1,28 @@
+const http=require('http'),fs=require('fs'),path=require('path'),crypto=require('crypto');
+const PUB=path.join(__dirname,'public'),rooms=new Map();
+const TYPES={'.html':'text/html; charset=utf-8','.js':'text/javascript','.png':'image/png','.jpg':'image/jpeg'};
+const send=(res,s,d)=>{res.writeHead(s,{'Content-Type':'application/json'});res.end(JSON.stringify(d));};
+const top=r=>[...r.players.values()].sort((a,b)=>b.merges-a.merges||b.score-a.score);
+setInterval(()=>{for(const[c,r]of rooms)if(Date.now()-r.at>3*3600e3)rooms.delete(c);},60000).unref();
+http.createServer((req,res)=>{
+  const u=new URL(req.url,'http://x');
+  if(u.pathname==='/api/room'&&req.method==='POST'){
+    if(rooms.size>500)return send(res,429,{});
+    let c;do c=crypto.randomBytes(3).toString('hex').slice(0,5).toUpperCase();while(rooms.has(c));
+    rooms.set(c,{at:Date.now(),players:new Map()});return send(res,200,{code:c});
+  }
+  if(u.pathname==='/api/room'){const r=rooms.get(u.searchParams.get('code'));return r?send(res,200,{list:top(r)}):send(res,404,{});}
+  if(u.pathname==='/api/score'&&req.method==='POST'){
+    let b='';req.on('data',d=>{b+=d;if(b.length>1000)req.destroy();});
+    return req.on('end',()=>{try{
+      const p=JSON.parse(b),r=rooms.get(p.code),id=String(p.id).slice(0,40);
+      if(!r)return send(res,404,{});
+      if(!r.players.has(id)&&r.players.size>=200)return send(res,429,{});
+      r.players.set(id,{name:String(p.name).slice(0,20),merges:+p.merges||0,score:+p.score||0});
+      send(res,200,{list:top(r)});
+    }catch{send(res,400,{});}});
+  }
+  const f=path.join(PUB,u.pathname==='/'?'index.html':u.pathname);
+  if(!f.startsWith(PUB+path.sep))return send(res,403,{});
+  fs.readFile(f,(e,d)=>{if(e)return send(res,404,{});res.writeHead(200,{'Content-Type':TYPES[path.extname(f)]||'application/octet-stream'});res.end(d);});
+}).listen(process.env.PORT||3000,()=>console.log('http://localhost:'+(process.env.PORT||3000)));
