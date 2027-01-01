@@ -606,10 +606,10 @@
 
                 if (item) {
                     const data = BRANCHES[item.branch].items[item.level];
-                    cell.draggable = true;
+                    cell.draggable = false;
                     cell.innerHTML = `
                         <span class="text-3xl sm:text-4xl pointer-events-none pop-in">${data.emoji}</span>
-                        <span class="absolute bottom-1 right-1 px-1.5 py-0.5 rounded-md bg-slate-900/80 text-white text-[10px] font-extrabold pointer-events-none">Lv${item.level}</span>
+                        <span class="absolute bottom-1 right-1 px-1.5 py-0.5 rounded-md bg-slate-900/80 text-white text-[10px] font-extrabold pointer-events-none">${item.branch==='part'?'UP':'Lv'+item.level}</span>
                     `;
                     // Kéo thả
                     cell.addEventListener('dragstart', e => {
@@ -1177,13 +1177,22 @@ $id('bxh').onclick=()=>{if(!room)renderLeaderboard('live');$id('rank').classList
 $id('merge-grid').insertAdjacentHTML('beforebegin','<div id="stock" class="text-xs font-extrabold text-center my-1"></div><div id="gens" class="grid grid-cols-4 gap-2 mb-2"></div>');
 $id('open-box').classList.add('hidden');
 const drawGens=()=>{
-  $id('stock').textContent=`⚡ ${charges} moves, 🔧 ${parts} parts`;
-  $id('gens').innerHTML=GEN.map((g,i)=>`<div class="text-center"><button data-g="${i}" class="w-full py-2 rounded-xl bg-teal-700 text-white text-2xl">${g[3]||g[1]}</button><div class="text-[10px] font-bold">${g[2]} Lv${genLv[i]}</div><button data-u="${i}" class="text-[10px] font-extrabold px-2 rounded ${parts&&genLv[i]<4?'bg-amber-400':'bg-slate-200 text-slate-400'}">Upgrade</button></div>`).join('');
+  let placed=false;
+  while(parts>0&&getEmptyIndices().length){board[rnd(getEmptyIndices())]={branch:'part',level:1};parts--;placed=true;}
+  if(placed)renderBoard();
+  const has=board.some(c=>c&&c.branch==='part');
+  $id('stock').textContent=`⚡ ${charges} moves`+(has?' · Drag 🔧 onto a source to upgrade it!':'');
+  $id('gens').innerHTML=GEN.map((g,i)=>`<div class="text-center"><button data-g="${i}" class="w-full py-2 rounded-xl bg-teal-700 text-white text-2xl ${has&&genLv[i]<4?'ring-gen':''}">${g[3]||g[1]}</button><div class="text-[11px] font-bold">${g[2]} Lv${genLv[i]}</div></div>`).join('');
+};
+const upgrade=(from,i)=>{
+  if(!board[from]||board[from].branch!=='part')return;
+  if(genLv[i]>=4)return showToast('This source is already Lv4');
+  genLv[i]++;board[from]=null;selectedIndex=null;renderBoard();drawGens();showToast(`${GEN[i][2]} source is now Lv${genLv[i]}!`,'bg-amber-500 text-white');
 };
 GEN.forEach((g,i)=>art(`gen-${i+1}.png`,f=>{g[3]=tag(f,'w-9 h-9 mx-auto');drawGens();}));
 $id('gens').onclick=e=>{
   const b=e.target.closest('button');if(!b||!isGameActive)return;
-  if(b.dataset.u!==undefined){const i=+b.dataset.u;if(!parts||genLv[i]>=4)return showToast(genLv[i]>=4?'This source is already Lv4':'Answer questions to earn parts');parts--;genLv[i]++;return drawGens();}
+  if(selectedIndex!==null&&board[selectedIndex]&&board[selectedIndex].branch==='part')return upgrade(selectedIndex,+b.dataset.g);
   const i=+b.dataset.g,free=getEmptyIndices();
   if(!charges)return showToast('No moves. Answer a question for more');
   if(!free.length)return showToast('Board full. Merge or discard');
@@ -1206,7 +1215,7 @@ window.submitQuizAnswer=i=>{
 };
 const oldGo=$id('go-btn').onclick;
 $id('go-btn').onclick=()=>{genLv=[1,1,1,1];charges=12;parts=0;combo=0;oldGo();board=board.map(c=>c&&c.branch==='box'?null:c);renderBoard();renderOrders();drawGens();};
-$id('howto').querySelector('ol').innerHTML=['Tap 1 of 4 sources for an item (1 move).','Merge 2 matching items to level up.','Complete 3 tourist tasks for points.','Answer correctly for moves and gifts.','Use parts to upgrade sources up to Lv4.','Ranked by number of merges.'].map(t=>`<li>${t}</li>`).join('');
+$id('howto').querySelector('ol').innerHTML=['Tap 1 of 4 sources for an item (1 move).','Drag (or tap) 2 matching items to merge them.','Complete 3 tourist tasks for points.','Answer correctly to get moves and gifts.','Drag a 🔧 tile onto a source to upgrade it (max Lv4).','Ranked by number of merges.'].map(x=>`<li>${x}</li>`).join('');
 const found=(base,set)=>{const ex=['gif','webp','png'];const go=k=>{if(k>2)return;const i=new Image();i.onload=()=>set(i.src);i.onerror=()=>go(k+1);i.src=`img/${base}.${ex[k]}`;};go(0);};
 ['🧑‍✈️','👩‍🎓','👨‍🌾','🧜'].forEach((face,n)=>{
   const b=document.createElement('button');b.className='text-2xl bg-white rounded-lg px-2';b.textContent=face;let src='';
@@ -1291,6 +1300,52 @@ setInterval(save,1000);addEventListener('pagehide',save);
 document.addEventListener('visibilitychange',()=>document.hidden?save():tick());
 (()=>{const s=load(),q=(new URLSearchParams(location.search).get('room')||'').toUpperCase();
   if(s.name&&q&&s.code===q){room=q;online=true;$id('player-name-input').value=s.name;join();}})();
+</script>
+<style>#merge-grid{touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.ring-gen{box-shadow:0 0 0 4px #fbbf24;animation:glow .8s infinite alternate}@keyframes glow{to{box-shadow:0 0 0 8px #fde68a}}
+#ghost{position:fixed;z-index:80;pointer-events:none;opacity:.9;transform:translate(-50%,-50%) scale(1.15)}</style>
+<script>
+BRANCHES.part={name:'Upgrade',color:'bg-amber-100 border-amber-400',items:{1:{emoji:'🔧',label:'Upgrade part'}}};
+art('part.png',f=>BRANCHES.part.items[1].emoji=tag(f,'w-10 h-10 pointer-events-none'));
+const mergeMove=handleCellInteraction;
+handleCellInteraction=(from,to,x,y)=>{
+  const a=board[from],b=board[to];
+  if((a&&a.branch==='part')||(b&&b.branch==='part')){board[from]=b;board[to]=a;selectedIndex=null;renderBoard();renderOrders();return;}
+  mergeMove(from,to,x,y);
+};
+let drag=null,eatClick=false;
+const grid=$id('merge-grid');
+grid.addEventListener('pointerdown',e=>{
+  const cell=e.target.closest('#merge-grid>*');eatClick=false;
+  if(!cell||!isGameActive)return;
+  const from=[...grid.children].indexOf(cell);
+  if(board[from])drag={from,cell,x:e.clientX,y:e.clientY,id:e.pointerId,ghost:null};
+});
+addEventListener('pointermove',e=>{
+  if(!drag||e.pointerId!==drag.id)return;
+  if(!drag.ghost){
+    if(Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<10)return;
+    const g=drag.cell.cloneNode(true);g.id='ghost';g.style.width=drag.cell.offsetWidth+'px';g.style.height=drag.cell.offsetHeight+'px';
+    g.style.position='fixed';document.body.appendChild(g);drag.ghost=g;drag.cell.style.opacity=.3;
+  }
+  drag.ghost.style.left=e.clientX+'px';drag.ghost.style.top=e.clientY+'px';
+});
+const drop=(e,cancel)=>{
+  if(!drag||e.pointerId!==drag.id)return;
+  const d=drag;drag=null;
+  if(!d.ghost)return;
+  d.ghost.remove();d.cell.style.opacity='';eatClick=true;
+  if(cancel||!isGameActive)return;
+  const el=document.elementFromPoint(e.clientX,e.clientY);if(!el)return;
+  const src=el.closest('[data-g]'),cell=el.closest('#merge-grid>*');
+  if(src)return upgrade(d.from,+src.dataset.g);
+  const to=cell?[...grid.children].indexOf(cell):-1;
+  if(to>=0&&to!==d.from){selectedIndex=null;handleCellInteraction(d.from,to);drawGens();}
+};
+addEventListener('pointerup',e=>drop(e,false));
+addEventListener('pointercancel',e=>drop(e,true));
+addEventListener('click',e=>{if(eatClick){eatClick=false;e.stopPropagation();e.preventDefault();}},true);
+setInterval(()=>{if(isGameActive&&parts&&getEmptyIndices().length)drawGens();},500);
 </script>
 </body>
 </html>
