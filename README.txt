@@ -15,3 +15,8 @@ BỐ CỤC THEO BẢN VẼ
 Nhân vật động: char-1..4 (.gif, .webp hoặc .png động), nền trong, khoảng 600x900, dưới 3 MB mỗi file
 Nền bên nhân vật: bg-left.jpg (dọc, 480x1080). Nền bên chơi: bg-0..4.jpg
 Nhánh văn hóa: culture-1..4.png. 4 nguồn: gen-1..4.png. Góc phải trên: corner.png
+
+THAY NỀN (bỏ vào public/img, thiếu file thì giữ nền cũ)
+bg-start.jpg màn đầu, bg-game.jpg cả màn chơi, bg-top.jpg thanh trên, bg-left.jpg cột nhân vật,
+bg-tasks.jpg cột nhiệm vụ, bg-board.jpg khung bảng ghép, cell.png nền lưới ghép,
+bg-quiz.jpg hộp câu hỏi, btn-quiz.png nút câu hỏi, bg-host.jpg trang chủ phòng
