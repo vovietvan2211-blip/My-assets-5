@@ -21,6 +21,8 @@ bg-start.jpg màn đầu, bg-game.jpg cả màn chơi, bg-top.jpg thanh trên, b
 bg-tasks.jpg cột nhiệm vụ, bg-board.jpg khung bảng ghép, cell.png nền lưới ghép,
 bg-quiz.jpg hộp câu hỏi, btn-quiz.png nút câu hỏi, bg-host.jpg trang chủ phòng
 
-NHÂN VẬT: 15 người, ảnh char-1 .. char-15 (.gif/.webp/.png), nên dưới 1 MB mỗi file.
+NHÂN VẬT: 6 người, ảnh char-1 .. char-6 (.gif/.webp/.png), nên dưới 1 MB mỗi file.
 Tên và lời thoại: sửa public/characters.js
 NỀN THÊM: bg-lobby (phòng chờ, tạm dừng), bg-howto (cách chơi), bg-end (kết thúc). Đuôi .jpg .png .gif .webp đều được.
+ICON CHỌN NHÂN VẬT: public/img/icon-1 .. icon-6 (.png/.jpg/.webp/.gif), ảnh vuông 128x128
+ẢNH PHỦ KÍN KHUNG NHÂN VẬT: char-1-full .. char-6-full (.gif/.webp/.png/.jpg), khổ dọc 360x900

@@ -1,6 +1,7 @@
 const http=require('http'),fs=require('fs'),path=require('path'),crypto=require('crypto');
 const PUB=path.join(__dirname,'public'),rooms=new Map();
 const TYPES={'.html':'text/html; charset=utf-8','.js':'text/javascript','.png':'image/png','.jpg':'image/jpeg','.mp3':'audio/mpeg'};
+Object.assign(TYPES,{'.mp4':'video/mp4','.webm':'video/webm','.gif':'image/gif','.webp':'image/webp'});
 const send=(res,s,d)=>{res.writeHead(s,{'Content-Type':'application/json'});res.end(JSON.stringify(d));};
 const top=r=>[...r.players.values()].sort((a,b)=>b.merges-a.merges||b.score-a.score);
 const info=r=>({list:top(r),round:r.round,started:r.end>0,paused:r.pause>0,left:r.pause||Math.max(0,r.end-Date.now())});
