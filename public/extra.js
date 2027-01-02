@@ -63,7 +63,7 @@ const quiz=$id('quiz-modal');
 const prize=(icon,title)=>{
   quiz.classList.add('hidden');
   const d=document.createElement('div');d.id='prize';
-  d.innerHTML=`<div><div class="pic">${icon}</div><p>Bạn đã nhận được</p><h2>${title}</h2><button>Câu tiếp theo ▶</button><button>Về bàn chơi</button></div>`;
+  d.innerHTML=`<div><div class="pic">${icon}</div><p>You received</p><h2>${title}</h2><button>Next question ▶</button><button>Back to board</button></div>`;
   const [next,back]=d.querySelectorAll('button');
   next.onclick=()=>{d.remove();openQuizModal();};
   back.onclick=()=>d.remove();
@@ -79,9 +79,9 @@ new MutationObserver(()=>{
       const m=charges,p=count();
       open.call(b);
       if(feedback.querySelector('.gift'))return;
-      if(charges>m)prize(ICON.moves,`+${charges-m} lượt ⚡`);
-      else if(count()>p)prize(ICON.parts,'Cờ lê nâng cấp 🔧');
-      else prize(ICON.x2,'Nhân đôi điểm 30 giây');
+      if(charges>m)prize(ICON.moves,`+${charges-m} moves ⚡`);
+      else if(count()>p)prize(ICON.parts,'Upgrade wrench 🔧');
+      else prize(ICON.x2,'Double points for 30 seconds');
     };
   });
 }).observe(feedback,{childList:true});
@@ -98,14 +98,12 @@ window.submitQuizAnswer=i=>{
 // Tạm dừng video khi đang trả lời để máy đỡ khựng
 new MutationObserver(()=>{const v=document.querySelector('.charvid.on');if(!v)return;quiz.classList.contains('hidden')?v.play().catch(()=>{}):v.pause();}).observe(quiz,{attributes:true,attributeFilter:['class']});
 
-/* ===== Bảng xếp hạng hiện sẵn khi vào game ===== */
-const go=$id('go-btn').onclick;
-$id('go-btn').onclick=()=>{go();if(!room)renderLeaderboard('live');$id('rank').classList.remove('hidden');};
+
 
 /* ===== Màn chờ ===== */
 const lobby=$id('lobby'),card=lobby.firstElementChild;
 card.insertAdjacentHTML('beforeend','<div id="crew"></div><div id="tip"></div>');
-const tips=['Mang bình nước riêng, hạn chế đồ nhựa.','Không chạm hay viết lên nhũ đá.','Không mua san hô làm quà lưu niệm.','Ghép 2 vật giống nhau để lên cấp.','Trả lời đúng để nhận thêm lượt và quà.'];
+const tips=['Bring your own bottle and use less plastic.','Never touch or write on cave rocks.','Do not buy coral souvenirs.','Merge 2 matching items to level up.','Answer correctly to get moves and gifts.'];
 let t=0;const tip=()=>$id('tip').textContent='💡 '+tips[t++%tips.length];tip();
 setInterval(()=>{if(!lobby.classList.contains('hidden'))tip();},3500);
 const crew=()=>{$id('crew').innerHTML=[...document.querySelectorAll('#picks button')].map((b,i)=>`<span style="animation-delay:${i*.15}s">${b.innerHTML}</span>`).join('');};

@@ -1080,7 +1080,7 @@ $id('dice').onclick=()=>nameIn.value=nick();
 $id('play-again-btn').addEventListener('click',()=>{clearInterval(pushTimer);nameIn.value=nick();});
 nameIn.insertAdjacentHTML('beforebegin',`<div id="room-box" class="hidden space-y-2">
 <div class="flex gap-2"><input id="room-in" maxlength="5" placeholder="Room code" class="min-w-0 flex-1 px-3 py-2 rounded-xl border-2 border-teal-200 font-bold uppercase">
-<button id="make-room" class="px-3 rounded-xl bg-amber-500 text-white font-extrabold">Tạo phòng</button></div>
+<button id="make-room" class="px-3 rounded-xl bg-amber-500 text-white font-extrabold">Create room</button></div>
 <div id="invite" class="text-center text-xs break-all"></div></div>
 <p id="room-msg" class="text-xs font-bold text-rose-700"></p>`);
 const showInvite=c=>{
@@ -1088,11 +1088,11 @@ const showInvite=c=>{
   $id('invite').innerHTML=(window.NovaQR?'<div class="w-36 mx-auto">'+NovaQR.toSvg(url,{dark:'#000',light:'#fff',margin:2})+'</div>':'')+'Share: '+escapeHtml(url);
 };
 const api=async(u,o)=>{const r=await fetch(u,o);if(!r.ok)throw 0;return r.json();};
-$id('make-room').onclick=async()=>{try{const d=await api('api/room',{method:'POST'});$id('room-in').value=d.code;showInvite(d.code);$id('room-msg').textContent='';}catch{$id('room-msg').textContent='Chưa tạo được phòng, thử lại nhé.';}};
+$id('make-room').onclick=async()=>{try{const d=await api('api/room',{method:'POST'});$id('room-in').value=d.code;showInvite(d.code);$id('room-msg').textContent='';}catch{$id('room-msg').textContent='Could not create a room. Please try again.';}};
 (async()=>{
   try{await fetch('api/room?code=-').then(r=>{if(!(r.headers.get('content-type')||'').includes('json'))throw 0;});online=true;$id('room-box').classList.remove('hidden');
     const c=new URLSearchParams(location.search).get('room');if(c){$id('room-in').value=c.slice(0,5).toUpperCase();$id('room-in').readOnly=true;}}
-  catch{$id('room-msg').textContent='Bản xem thử: chơi một mình. Tạo phòng cần chạy server.';}
+  catch{$id('room-msg').textContent='Preview: solo play. Rooms need the server.';}
 })();
 
 $id('start-btn').parentElement.nextElementSibling.outerHTML=`<div class="text-sm bg-white p-3 rounded-xl border border-teal-200"><b class="text-teal-900">You are the bay keeper. How to play:</b>
@@ -1131,7 +1131,7 @@ window.submitQuizAnswer=i=>{
   const names=new Map([[gifts[0],0]]);
   const f=$id('quiz-feedback');
   f.className='p-3 rounded-xl text-sm font-bold text-center bg-amber-100';
-  f.innerHTML=`Correct! 🔥 Streak ${streak}. ${big?'Có rương lớn đang ẩn! ':''}Pick a gift:<div class="flex justify-center gap-3 mt-2">${[0,1,2].map(n=>`<button class="gift text-4xl p-3 bg-white rounded-xl" data-n="${n}">🎁</button>`).join('')}</div>`;
+  f.innerHTML=`Correct! 🔥 Streak ${streak}. ${big?'A big chest is hiding! ':''}Pick a gift:<div class="flex justify-center gap-3 mt-2">${[0,1,2].map(n=>`<button class="gift text-4xl p-3 bg-white rounded-xl" data-n="${n}">🎁</button>`).join('')}</div>`;
   f.querySelectorAll('.gift').forEach(b=>b.onclick=()=>{if(!isGameActive||!gifts[b.dataset.n]())return;f.textContent='Gift received!';setTimeout(()=>$id('quiz-modal').classList.add('hidden'),700);});
 };
 
@@ -1369,6 +1369,7 @@ setInterval(()=>{if(isGameActive&&parts&&getEmptyIndices().length)drawGens();},5
 #side>#fullchar{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;pointer-events:none}</style>
 <script src="extra.js"></script>
 <script src="theme.js"></script>
+<script src="update.js"></script>
 <script src="exit.js"></script>
 </body>
 </html>

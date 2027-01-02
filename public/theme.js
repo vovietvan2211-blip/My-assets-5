@@ -49,7 +49,7 @@ if(lobby){ /* ----- NGƯỜI CHƠI ----- */
   input{border:3px solid #99f6e4;border-radius:12px;text-align:center}
   li{border:2px solid #99f6e4}
   li:nth-child(1){background:#fef08a;border-color:#f59e0b}li:nth-child(2){background:#e2e8f0;border-color:#94a3b8}li:nth-child(3){background:#fed7aa;border-color:#ea580c}
-  #list:empty::after{content:'⛵ Đang chờ người chơi quét mã…';display:block;padding:24px;font-weight:800;color:#0891b2;animation:blink 1.2s infinite alternate}
+  #list:empty::after{content:'⛵ Waiting for players to scan…';display:block;padding:24px;font-weight:800;color:#0891b2;animation:blink 1.2s infinite alternate}
   @keyframes blink{to{opacity:.35}}
   .hero-img{display:block;max-height:20vh;max-width:100%;margin:0 auto 12px;object-fit:contain}`);
   img('host-top',s=>document.querySelector('section').insertAdjacentHTML('afterbegin',`<img class="hero-img" src="${s}" alt="">`));
