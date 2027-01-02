@@ -1240,6 +1240,7 @@ drawGens();
 <script src="music.js"></script>
 <script src="voice.js"></script>
 <script src="video.js?v=17"></script>
+<script src="names.js"></script>
 <script>$id('make-room').remove();if(!new URLSearchParams(location.search).get('room'))$id('room-box').insertAdjacentHTML('beforebegin','<a href="host.html" target="_top" class="block text-center py-3 rounded-xl bg-amber-500 text-white font-extrabold">Host screen</a>');$id('room-in').addEventListener('input',()=>$id('room-msg').textContent='');</script>
 <style>
 #game-screen:not(.hidden){display:grid!important;grid-template-columns:20fr 30fr 50fr!important;grid-template-rows:auto minmax(0,1fr)!important;grid-template-areas:"side top top" "side mid board"!important;height:100vh!important;max-width:none!important;width:100%!important;margin:0!important;padding:8px!important;gap:8px!important;overflow:hidden;box-sizing:border-box}
