@@ -6,8 +6,21 @@ const send=(res,s,d)=>{res.writeHead(s,{'Content-Type':'application/json'});res.
 const top=r=>[...r.players.values()].sort((a,b)=>b.merges-a.merges||b.score-a.score);
 const info=r=>({list:top(r),round:r.round,started:r.end>0,paused:r.pause>0,left:r.pause||Math.max(0,r.end-Date.now())});
 setInterval(()=>{for(const[c,r]of rooms){for(const[i,p]of r.players)if(Date.now()-p.t>3*3600e3)r.players.delete(i);if(Date.now()-r.at>3*3600e3)rooms.delete(c);}},60000).unref();
+const closed=new Set();
 http.createServer((req,res)=>{
   const u=new URL(req.url,'http://x');
+  // Đóng phòng / rời phòng
+  if(u.pathname==='/api/room'&&req.method==='GET'&&closed.has(u.searchParams.get('code')))return send(res,410,{});
+  if((u.pathname==='/api/close'||u.pathname==='/api/leave')&&req.method==='POST'){
+    let b='';req.on('data',d=>{b+=d;if(b.length>500)req.destroy();});
+    return req.on('end',()=>{try{
+      const p=JSON.parse(b),r=rooms.get(p.code);
+      if(!r)return send(res,404,{});
+      if(u.pathname==='/api/leave')r.players.delete(String(p.id).slice(0,40));
+      else{if(p.key!==r.key)return send(res,403,{});rooms.delete(p.code);closed.add(p.code);}
+      send(res,200,{});
+    }catch{send(res,400,{});}});
+  }
   if(u.pathname==='/api/room'&&req.method==='POST'){
     if(rooms.size>500)return send(res,429,{});
     let c;do c=crypto.randomBytes(3).toString('hex').slice(0,5).toUpperCase();while(rooms.has(c));
