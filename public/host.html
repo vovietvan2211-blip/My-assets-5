@@ -42,5 +42,5 @@ async function tickRoom(){
 setInterval(clock,250);
 (async()=>{try{const d=JSON.parse(localStorage.getItem('host'));code=d.code;key=d.key;}catch{}
   if(code)show();else await make().catch(()=>{});tickRoom();})();
-</script><script src="host-exit.js"></script>
+</script><script src="host-exit.js"></script><script src="theme.js"></script>
 </body></html>
