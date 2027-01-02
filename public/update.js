@@ -41,9 +41,9 @@ const match=need=>{const used=[];return {used,has:need.map(x=>{const i=board.fin
 renderOrders=()=>{$id('orders-container').innerHTML=orders.map((o,i)=>{
   const need=needOf(o),g=GUESTS[o.guest]||GUESTS[0],{has}=match(need),ok=has.every(Boolean);
   const rows=need.map((x,k)=>{const it=BRANCHES[x.branch].items[x.level];
-    return `<div class="flex items-center gap-2 mt-1"><span class="text-xl">${it.emoji}</span><b>${it.label}</b><span>Lv${x.level}</span><span>${has[k]?'✅':''}</span></div>`;}).join('');
-  return `<div class="p-3 rounded-xl border-2 ${ok?'bg-emerald-50 order-ready':'bg-slate-50'}"><div class="flex gap-2 items-start"><div class="text-4xl">${g[0]}</div>
-  <div class="flex-1 bg-white rounded-xl p-2 text-xs"><b>${g[1]}:</b> “${g[2]}:”${rows}</div></div>
+    return `<span class="chip ${has[k]?'got':''}">${it.emoji}<b>${it.label}</b> Lv${x.level}${has[k]?' ✅':''}</span>`;}).join('');
+  return `<div class="task p-3 rounded-xl border-2 ${ok?'bg-emerald-50 order-ready':'bg-slate-50'}"><div class="flex gap-2 items-start"><div class="text-4xl">${g[0]}</div>
+  <div class="flex-1 bg-white rounded-xl p-2 text-xs"><b>${g[1]}:</b> “${g[2]}:”<div class="need">${rows}</div></div></div>
   <button onclick="deliverOrder(${i},event)" ${ok?'':'disabled'} class="mt-2 w-full py-2 rounded-lg text-xs font-extrabold ${ok?'bg-emerald-700 text-white':'bg-slate-200 text-slate-500'}">${ok?'Give to '+g[1]:'Not yet'} (+${o.points*(buffTimeLeft>0?2:1)} pts)</button></div>`;}).join('');};
 const TIPS=['Bring your own bottle and avoid plastic.','Use the bins, never litter in the sea.','Do not touch cave stalactites.','Do not buy coral.','Choose eco-friendly boats.'];
 window.deliverOrder=(i,e)=>{
