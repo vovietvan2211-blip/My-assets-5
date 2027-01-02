@@ -33,22 +33,52 @@ if(game){
   swap(header,'⏱️','ui-timer');
   swap(q('#boardbox'),'🧩','ui-board');
   swap(q('#bxh'),'🏆','ui-rank');
-}else{ /* ----- host screen ----- */
-  css(`*{box-sizing:border-box}#qr svg{width:min(100%,46vh)!important}
-  @media (orientation:landscape){
-    body{height:100vh;height:100dvh;min-height:0;flex-wrap:nowrap;gap:2vw;padding:2vh 2vw}
-    section{min-width:0;min-height:0;overflow:auto;padding:2vh 2vw!important;flex-basis:0!important}
-    h1{font-size:min(28px,5vh);margin-bottom:1vh}#qr svg{width:min(100%,52vh)!important}
-    #code{font-size:min(56px,9vh);margin:1vh}#link{font-size:min(14px,2.6vh)}#clock{font-size:min(64px,11vh)!important}
-    button{font-size:min(22px,4.2vh);padding:min(10px,1.6vh) 16px;margin:min(6px,.8vh)}input{font-size:min(24px,4.2vh);padding:min(6px,.8vh)}
-    li{font-size:min(22px,4vh);padding:min(10px,1.4vh) 14px}
-  }
-  @media (orientation:portrait){
-    body{flex-direction:column;flex-wrap:nowrap;gap:14px;padding:12px}
-    section{flex:none!important;padding:14px!important;border-radius:24px}
-    h1{font-size:20px;margin-bottom:8px}#qr svg{width:min(64vw,34vh)!important}
-    #code{font-size:34px;margin:4px}#link{font-size:11px}#clock{font-size:40px!important}
-    button{font-size:17px;padding:8px 14px}input{font-size:18px;width:58px}li{font-size:16px;padding:7px 10px}
-  }`);
+  // Cards share the whole panel; green = you have it, grey = still missing
+  css(`#orders-container>.task{flex:1 0 auto!important;display:flex;flex-direction:column;justify-content:space-between}
+  .task .chip{background:#e2e8f0!important;color:#475569;border:2px solid #cbd5e1;font-size:12px!important}
+  .task .chip.got{background:#15803d!important;border-color:#15803d;color:#fff}
+  .task.order-ready{border-color:#15803d!important;background:#dcfce7!important}
+  .task button{padding:5px!important}.task button:disabled{background:#cbd5e1!important;color:#475569!important}
+  .task button:not(:disabled){background:#15803d!important;color:#fff!important}`);
+  // The game always fills exactly one screen; tasks shrink when they are too tall to fit
+  css(`#game-screen:not(.hidden){height:100vh!important;max-height:100vh!important;min-height:0!important;box-sizing:border-box;overflow:hidden!important;grid-template-rows:auto minmax(0,1fr)!important}
+  #side,#mid,#boardbox{height:100%;max-height:100%;box-sizing:border-box}`);
+  const list=q('#orders-container');
+  const squeeze=()=>{
+    const cards=[...list.children];if(!cards.length||!list.clientHeight)return;
+    cards.forEach(c=>c.style.zoom=1);
+    for(let k=1;k>.6&&list.scrollHeight>list.clientHeight+1;)cards.forEach(c=>c.style.zoom=(k-=.04));
+  };
+  new MutationObserver(squeeze).observe(list,{childList:true});
+  new ResizeObserver(squeeze).observe(list);
+  // Start screen: shrink the card until all of it is visible (no scrolling)
+  const start=q('#start-screen'),card=start&&start.firstElementChild;
+  const shrink=()=>{
+    if(!card||start.classList.contains('hidden'))return;
+    card.style.zoom=1;
+    const pad=parseFloat(getComputedStyle(start).paddingTop)+parseFloat(getComputedStyle(start).paddingBottom);
+    const k=(innerHeight-pad-4)/card.offsetHeight;
+    if(k<1)card.style.zoom=k;
+  };
+  addEventListener('resize',shrink);addEventListener('load',shrink);[0,300,1000,2500].forEach(t=>setTimeout(shrink,t));
+  new MutationObserver(shrink).observe(start,{childList:true,subtree:true,attributes:true,attributeFilter:['class']});
+}else{ /* ----- host screen: drawn at a fixed design size, then scaled to fill ANY screen ----- */
+  css(`*{box-sizing:border-box}html{overflow:hidden}
+  body{flex-wrap:nowrap!important;min-height:0!important;margin:0;gap:20px;padding:20px;overflow:hidden}
+  section{min-width:0;min-height:0;overflow:auto;padding:18px 20px!important;flex:1 1 0!important}
+  h1{font-size:28px;margin-bottom:10px}#code{font-size:50px;margin:8px}#link{font-size:13px}#clock{font-size:56px!important}
+  button{font-size:20px;padding:9px 16px;margin:4px}input{font-size:22px;padding:5px;width:70px}li{font-size:20px;padding:8px 14px}
+  body.wide #qr svg{width:320px!important}
+  body.tall{flex-direction:column;gap:14px;padding:12px}
+  body.tall section{padding:12px!important}body.tall section:first-of-type{flex:none!important}
+  body.tall h1{font-size:20px;margin-bottom:6px}body.tall #qr svg{width:220px!important}body.tall #code{font-size:32px;margin:4px}
+  body.tall #clock{font-size:36px!important}body.tall button{font-size:16px;padding:7px 12px}body.tall input{font-size:17px;width:56px}body.tall li{font-size:15px;padding:6px 10px}`);
+  const fit=()=>{
+    const tall=innerHeight>innerWidth,W=tall?400:1000,H=tall?760:600;
+    const k=Math.min(innerWidth/W,innerHeight/H),b=document.body;
+    b.classList.toggle('tall',tall);b.classList.toggle('wide',!tall);
+    b.style.zoom=k;b.style.width=innerWidth/k+'px';b.style.height=innerHeight/k+'px';
+  };
+  addEventListener('resize',fit);fit();
 }
 })();
